@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-#Goal: add date and time to file name, rename it git for continued tracking
+#TODO longterm
+# - if multiple PCBs in repo, save different deliveries
 
 # Input Arguments
 #vars=("$@")
@@ -17,8 +18,11 @@ do
 	IFS='.' read -a file <<< "${directories[-1]}"
 	
 	if [ "${directories[-2]}" = "${file[-2]}" ]; then
-		inputDirect="${file[-2]}"
-		notFound=false
+		if [ "${file[-1]}" = "kicad_sch" ]; then
+			inputDirect="${file[-2]}"
+			schemPath="${array[$key]}"
+			notFound=false
+		fi
 	fi
 done
 
@@ -27,7 +31,7 @@ if [ $notFound = true ]; then
 	exit 1
 fi
 
-schemPath="${inputDirect}/${inputDirect}.kicad_sch" # From arguments, get sch file name
+#schemPath="${inputDirect}/${inputDirect}.kicad_sch" # From arguments, get sch file name
 branch="$(git rev-parse --abbrev-ref HEAD)" # Get the git branch 
 outDir="${output}_${branch}" # Combine argument folder and git branch
 date=$(date '+%Y%m%d-%H%M%S')
