@@ -3,9 +3,12 @@
 #Goal: add date and time to file name, rename it git for continued tracking
 
 # Input Arguments
-vars=("$@")
-inputDirect="${vars[0]}" # Where the kicad files can be found
-output="${vars[1]}" # Directory to put exports
+#vars=("$@")
+#inputDirect="${vars[0]}" # Where the kicad files can be found
+#output="${vars[1]}" # Directory to put exports
+
+inputDirect="circuitSchematic" # Where the kicad files can be found
+output="delivery" # Directory to put exports
 
 schemPath="${inputDirect}/${inputDirect}.kicad_sch" # From arguments, get sch file name
 branch="$(git rev-parse --abbrev-ref HEAD)" # Get the git branch 
@@ -39,7 +42,7 @@ if [ -d "$outDir" ]; then
 		echo "$file"
 		rm $file
 		
-		${cmdList[$key]}${fileNames[$key]}
+		${cmdList[$key]}${file}
 		$(git mv ${file} ${fileNames[$key]})
 		echo
 		
