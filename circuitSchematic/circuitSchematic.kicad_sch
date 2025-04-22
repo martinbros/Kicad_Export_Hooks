@@ -6,6 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Cruise Button and Indicator Board")
+		(date "2025-04-21")
 		(rev "RP1")
 		(company "Whisper Aero")
 		(comment 1 "Designed by: Ryan Martin")

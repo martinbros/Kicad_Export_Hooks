@@ -2,23 +2,24 @@
 
 #Goal: add date and time to file name, rename it git for continued tracking
 
+# Input Arguments
 vars=("$@")
-inputDirect="${vars[0]}"
-output="${vars[1]}"
+inputDirect="${vars[0]}" # Where the kicad files can be found
+output="${vars[1]}" # Directory to put exports
 
-schemPath="${inputDirect}/${inputDirect}.kicad_sch"
-branch="$(git rev-parse --abbrev-ref HEAD)"
-outDir="${output}_${branch}"
-addFiles=true
+schemPath="${inputDirect}/${inputDirect}.kicad_sch" # From arguments, get sch file name
+branch="$(git rev-parse --abbrev-ref HEAD)" # Get the git branch 
+outDir="${output}_${branch}" # Combine argument folder and git branch
+date=$(date '+%Y%m%d-%H%M%S')
+echo ${date}
 
-deleteExt=("*sch.pdf" "*.csv" "*.svg")
-#cmdList=("kicad-cli sch export pdf $schemPath -o ./$outDir/${inputDirect}_sch.pdf" "kicad-cli sch export bom $schemPath -o ./$outDir/${inputDirect}_bom.csv" "kicad-cli sch export svg $schemPath -o ./$outDir")
-cmdList=("kicad-cli sch export pdf $schemPath -o " "kicad-cli sch export bom $schemPath -o " "kicad-cli sch export svg $schemPath -o ")
+fileNames=("./$outDir/${date}${inputDirect}_sch.pdf" "./$outDir/${date}${inputDirect}_bom.csv")
+cmdList=("kicad-cli sch export pdf $schemPath -o " "kicad-cli sch export bom $schemPath -o ")
+deleteExt=("*sch.pdf" "*bom.csv")
 
 #Run ERC
 kicad-cli sch erc $schemPath --exit-code-violations
 status=$?
-
 if [ $status -eq 5 ]; then
 	echo "ERC has errors. Please correct"
 	exit 1
@@ -38,12 +39,8 @@ if [ -d "$outDir" ]; then
 		echo "$file"
 		rm $file
 		
-		#IF file is svg, need to change "file" string so that it is just the output directory
-		if [[${deleteExt[$key]} == "*.svg"]]; then
-			echo "THIS IS SVG"
-		fi
-		
-		${cmdList[$key]} ${file}
+		${cmdList[$key]}${fileNames[$key]}
+		$(git mv ${file} ${fileNames[$key]})
 		echo
 		
 		#Create new file name using current date
@@ -52,7 +49,11 @@ if [ -d "$outDir" ]; then
 else
 	echo "Making Directory: $outDir"
 	mkdir "$outDir"
+	
+	for key in "${!fileNames[@]}"
+	do
+		${cmdList[$key]}${fileNames[$key]} # This works
+		$(git add ${fileNames[$key]})
+		echo
+	done
 fi
-
-echo "Cleaning up files"
-echo
