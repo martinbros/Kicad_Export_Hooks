@@ -7,8 +7,25 @@
 #inputDirect="${vars[0]}" # Where the kicad files can be found
 #output="${vars[1]}" # Directory to put exports
 
-inputDirect="circuitSchematic" # Where the kicad files can be found
 output="delivery" # Directory to put exports
+#Find schematic file, it must match its parent folder's name
+notFound=true
+readarray -d '' array < <(find -type f -name "*.kicad_sch" -print0)
+for key in "${!array[@]}"
+do 
+	IFS='/' read -a directories <<< "${array[$key]}"
+	IFS='.' read -a file <<< "${directories[-1]}"
+	
+	if [ "${directories[-2]}" = "${file[-2]}" ]; then
+		inputDirect="${file[-2]}"
+		notFound=false
+	fi
+done
+
+if [ $notFound = true ]; then
+	echo "Could not find schematic folder pair. Please correct"
+	exit 1
+fi
 
 schemPath="${inputDirect}/${inputDirect}.kicad_sch" # From arguments, get sch file name
 branch="$(git rev-parse --abbrev-ref HEAD)" # Get the git branch 

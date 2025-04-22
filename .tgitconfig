@@ -1,0 +1,2 @@
+[hook "precommit"]
+[hook "startcommit"]
