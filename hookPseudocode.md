@@ -1,5 +1,5 @@
 # Define location of Kicad CLI, or put cli in path
-
+small edit here to generate a commit
 ## Gather info
 - Get folder name
 - Get branch name
