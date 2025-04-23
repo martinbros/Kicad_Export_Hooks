@@ -37,9 +37,9 @@ outDir="${output}_${branch}" # Combine argument folder and git branch
 date=$(date '+%Y%m%d-%H%M%S')
 echo ${date}
 
-fileNames=("./$outDir/${date}${inputDirect}_sch.pdf" "./$outDir/${date}${inputDirect}_bom.csv")
-cmdList=("kicad-cli sch export pdf $schemPath -o " "kicad-cli sch export bom $schemPath -o ")
-deleteExt=("*sch.pdf" "*bom.csv")
+fileNames=("./$outDir/${date}${inputDirect}_sch.pdf" "./$outDir/${date}${inputDirect}_bom.csv" "./$outDir")
+cmdList=("kicad-cli sch export pdf $schemPath -o " "kicad-cli sch export bom $schemPath -o " "kicad-cli sch export svg $schemPath -o ")
+deleteExt=("*sch.pdf" "*bom.csv" "*.svg")
 
 #Run ERC
 kicad-cli sch erc $schemPath --exit-code-violations
