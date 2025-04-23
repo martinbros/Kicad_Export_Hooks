@@ -1364,8 +1364,16 @@
 		(uuid "22af42f1-c622-43e7-a542-565d26e30fe2")
 	)
 	(no_connect
+		(at 179.07 87.63)
+		(uuid "24cf4402-6b6a-411b-9878-f52b606f6f65")
+	)
+	(no_connect
 		(at 71.12 133.35)
 		(uuid "3e823eab-0b79-41a9-8863-4bb47212f054")
+	)
+	(no_connect
+		(at 199.39 87.63)
+		(uuid "42b608b7-ad0d-4423-8e3d-8f601c1fe237")
 	)
 	(no_connect
 		(at 190.5 76.2)
@@ -1378,6 +1386,22 @@
 	(no_connect
 		(at 116.84 85.09)
 		(uuid "6579583f-f9c2-48cc-9e96-cca2ac9f67eb")
+	)
+	(no_connect
+		(at 191.77 87.63)
+		(uuid "7d50ed5f-9228-4248-b1bf-8c18b9121b5e")
+	)
+	(no_connect
+		(at 186.69 87.63)
+		(uuid "8044a37a-fe3a-4159-9291-81ca8beeaffb")
+	)
+	(no_connect
+		(at 173.99 87.63)
+		(uuid "a50fd9cf-6adc-42fb-aeb2-b396998f2721")
+	)
+	(no_connect
+		(at 166.37 87.63)
+		(uuid "cf1ed38b-7cb2-43ff-8baa-3ebf68ce4ad9")
 	)
 	(wire
 		(pts
@@ -3596,6 +3620,74 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_US")
+		(at 195.58 87.63 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "63980f4a-e8bf-42af-8c28-e46d61a7392d")
+		(property "Reference" "R13"
+			(at 195.58 81.28 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R_US"
+			(at 195.58 83.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 195.834 86.614 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 195.58 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 195.58 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fabafb00-801a-4315-a84b-bf7ca5a4351f")
+		)
+		(pin "2"
+			(uuid "bac7ff3f-3b03-46c5-8854-bfc2fc027cc1")
+		)
+		(instances
+			(project "circuitSchematic"
+				(path "/0de20c6f-f7d8-409a-8a6d-1c9398807ce5"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:LED")
 		(at 57.15 64.77 0)
 		(unit 1)
@@ -3734,6 +3826,142 @@
 			(project "circuitCruiseButtonAndIndicator"
 				(path "/0de20c6f-f7d8-409a-8a6d-1c9398807ce5"
 					(reference "TP4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 182.88 87.63 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "83e1b3c4-211c-47c0-9e95-4c87dbd313d2")
+		(property "Reference" "R12"
+			(at 182.88 81.28 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R_US"
+			(at 182.88 83.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 183.134 86.614 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 182.88 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 182.88 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "876801a9-ffc3-49f1-983e-150d2c9e7208")
+		)
+		(pin "2"
+			(uuid "88b2cd73-5031-494e-bc21-44326aaca0b6")
+		)
+		(instances
+			(project "circuitSchematic"
+				(path "/0de20c6f-f7d8-409a-8a6d-1c9398807ce5"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 170.18 87.63 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8d23e8fa-ebbd-45f6-b24c-efb371e3f759")
+		(property "Reference" "R11"
+			(at 170.18 81.28 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R_US"
+			(at 170.18 83.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 170.434 86.614 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 170.18 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 170.18 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "93e58be6-311a-43f1-b97d-2706239df6d7")
+		)
+		(pin "2"
+			(uuid "cc923254-150e-4a3c-9a7f-4026e1eb8a89")
+		)
+		(instances
+			(project "circuitSchematic"
+				(path "/0de20c6f-f7d8-409a-8a6d-1c9398807ce5"
+					(reference "R11")
 					(unit 1)
 				)
 			)
