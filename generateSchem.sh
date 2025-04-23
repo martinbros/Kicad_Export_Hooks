@@ -37,7 +37,8 @@ outDir="${output}_${branch}" # Combine argument folder and git branch
 date=$(date '+%Y%m%d-%H%M%S')
 echo ${date}
 
-fileNames=("./$outDir/${date}${inputDirect}_sch.pdf" "./$outDir/${date}${inputDirect}_bom.csv" "./$outDir")
+#fileNames=("./$outDir/${date}${inputDirect}_sch.pdf" "./$outDir/${date}${inputDirect}_bom.csv" "./$outDir")
+fileNames=("./$outDir/${inputDirect}_sch.pdf" "./$outDir/${inputDirect}_bom.csv" "./$outDir")
 cmdList=("kicad-cli sch export pdf $schemPath -o " "kicad-cli sch export bom $schemPath -o " "kicad-cli sch export svg $schemPath -o ")
 deleteExt=("*sch.pdf" "*bom.csv" "*.svg")
 
@@ -64,11 +65,8 @@ if [ -d "$outDir" ]; then
 		rm $file
 		
 		${cmdList[$key]}${file}
-		$(git mv ${file} ${fileNames[$key]})
+		#$(git mv ${file} ${fileNames[$key]})
 		echo
-		
-		#Create new file name using current date
-		#Do a git mv for old file and then new file
 	done
 else
 	echo "Making Directory: $outDir"
