@@ -65,10 +65,10 @@ if [ -d "$outDir" ]; then
 		rm $file
 		
 		${cmdList[$key]}${fileNames[$key]}
-		$(git add "./$outDir")
 		#$(git mv ${file} ${fileNames[$key]})
 		echo
 	done
+	$(git add "./$outDir")
 else
 	echo "Making Directory: $outDir"
 	mkdir "$outDir"
@@ -76,7 +76,7 @@ else
 	for key in "${!fileNames[@]}"
 	do
 		${cmdList[$key]}${fileNames[$key]} # This works
-		$(git add "./$outDir")
 		echo
 	done
+	$(git add "./$outDir")
 fi
