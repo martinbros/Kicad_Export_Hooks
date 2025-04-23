@@ -64,7 +64,7 @@ if [ -d "$outDir" ]; then
 		echo "$file"
 		rm $file
 		
-		${cmdList[$key]}${file}
+		${cmdList[$key]}${fileNames[$key]}
 		#$(git mv ${file} ${fileNames[$key]})
 		echo
 	done
