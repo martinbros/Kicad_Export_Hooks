@@ -116,8 +116,8 @@ findExtension(){
 	local extension=$1
 	
 	IFS=$'\n'
-	#array=( $(git ls-tree --full-tree --name-only -r HEAD) )  # Retrives tracked Git files
-	array=( $(git diff --name-only) )  # Retrives files that have made changes
+	array=( $(git ls-tree --full-tree --name-only -r HEAD) )  # Retrives tracked Git files
+	#array=( $(git diff --name-only) )  # Retrives files that have made changes
 
 	for key in "${!array[@]}"
 	do 
@@ -204,7 +204,7 @@ for idx in "${!boardFilePaths[@]}"
 do
 	# Check if the board passes Rule Check
 	ruleCheck ${boardFilePaths[$idx]}
-	if [ $? -eq 1 ]; then
+	if [ $? -eq 0 ]; then
 		#Generate Deliverables
 		exportBrdPdf ${boardFilePaths[$idx]} $outDir
 		exportBrdSvg ${boardFilePaths[$idx]} $outDir
