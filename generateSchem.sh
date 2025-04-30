@@ -68,8 +68,6 @@ do
 	if [ "${ext[-1]}" = "kicad_sch" ]; then  # Check if the file name has the "kicad_sch" extension
 		if [ "${#directories[@]}" -gt 1 ]; then  # Check if file is in a sub-directory
 			if [ "${directories[-2]}" = "${file[-2]}" ]; then  # Check if sub-directory name matches file name
-				inputDirect="${file[-2]}"
-				schemPath="${array[$key]}"
 				schemFilePaths+=("${array[$key]}")
 				notFound=false
 			fi
@@ -90,7 +88,7 @@ outDir="${output}_${branch}" # Combine argument folder and git branch
 for idx in "${!schemFilePaths[@]}"
 do
 	# Check if schematic passes ERC
-	kicad-cli sch erc $schemPath --exit-code-violations
+	kicad-cli sch erc ${schemFilePaths[$idx]} --exit-code-violations
 	echo 
 	status=$?
 	if [ $status -eq 5 ]; then
