@@ -7646,6 +7646,19 @@
 		(layer "Edge.Cuts")
 		(uuid "035d5e52-26e3-4c90-b97f-307a16076a3a")
 	)
+	(gr_text "Change 1"
+		(at 131.826 44.45 0)
+		(layer "F.SilkS")
+		(uuid "7d0fe96d-276d-4cdb-92d7-1d77905f9fb3")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+	)
 	(segment
 		(start 146.889 90.489)
 		(end 151.437 90.489)

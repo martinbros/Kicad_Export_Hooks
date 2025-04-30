@@ -1231,6 +1231,16 @@
 		)
 		(uuid "9f9c4cb6-7804-4625-9a95-33fdbcc1ba80")
 	)
+	(text "change 1"
+		(exclude_from_sim no)
+		(at 195.58 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "c2fbe7e9-aef6-467c-a431-1e943022f5b0")
+	)
 	(text_box "Changes for RP2\n- Increase connector count to 9 pins\n- Connect switch to pin 9\n- BOM in sheet"
 		(exclude_from_sim no)
 		(at 144.78 110.49 0)

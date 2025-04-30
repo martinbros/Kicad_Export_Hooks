@@ -7,7 +7,7 @@
 
 output="release" # Directory to put exports
 
-generateBom(){
+exportSchBom(){
 	local schemPath=$1
 	local outputDirectory=$2
 	IFS='/' read -a directories <<< $1
@@ -26,12 +26,12 @@ generateBom(){
 	echo
 }
 
-generateSvg(){
+exportSchSvg(){
 	local schemPath=$1
 	local outputDirectory=$2
 	IFS='/' read -a directories <<< $1
 	IFS='.' read -a file <<< "${directories[-1]}"
-	local outDir="./$outputDirectory/svg_${file[-2]}"
+	local outDir="./$outputDirectory/svgSch_${file[-2]}"
 	
 	if [ -d "$outDir" ]; then
 		echo "Deleting Folder: "$outDir
@@ -42,7 +42,7 @@ generateSvg(){
 	echo
 }
 
-generatePdf(){
+exportSchPdf(){
 	local schemPath=$1
 	local outputDirectory=$2
 	IFS='/' read -a directories <<< $1
@@ -58,23 +58,23 @@ generatePdf(){
 	echo
 }
 
-exportSvg(){
+exportBrdSvg(){
 	local schemPath=$1
 	local outputDirectory=$2
 	IFS='/' read -a directories <<< $1
 	IFS='.' read -a file <<< "${directories[-1]}"
-	local fileName="./$outputDirectory/${file[-2]}_brd.svg"
+	local outDir="./$outputDirectory/svgBrd_${file[-2]}"
 	
-	if test -f "$fileName"; then  # Change to check if the file exists
-		echo "Deleting File: "$fileName
-		rm $fileName
+	if [ -d "$outDir" ]; then
+		echo "Deleting Folder: "$outDir
+		rm -rf $outDir
 	fi
 	
-	kicad-cli pcb export svg $schemPath -o $fileName -l "B.Cu,F.Cu,B.Silkscreen,F.Silkscreen,Edge.Cuts" --mode-single
+	kicad-cli pcb export svg $schemPath -o $outDir -l "B.Cu,F.Cu,B.Silkscreen,F.Silkscreen,Edge.Cuts" --mode-multi --exclude-drawing-sheet --fit-page-to-board
 	echo
 }
 
-exportPdf(){
+exportBrdPdf(){
 	local schemPath=$1
 	local outputDirectory=$2
 	IFS='/' read -a directories <<< $1
@@ -90,7 +90,7 @@ exportPdf(){
 	echo
 }
 
-exportGbs(){
+exportBrdGbs(){
 	local schemPath=$1
 	local outputDirectory=$2
 	IFS='/' read -a directories <<< $1
@@ -115,7 +115,8 @@ findExtension(){
 	local extension=$1
 	
 	IFS=$'\n'
-	array=( $(git ls-tree --full-tree --name-only -r HEAD) )  # Retrives tracked Git files
+	#array=( $(git ls-tree --full-tree --name-only -r HEAD) )  # Retrives tracked Git files
+	array=( $(git diff --name-only) )  # Retrives files that have made changes
 
 	for key in "${!array[@]}"
 	do 
@@ -189,10 +190,10 @@ do
 	ruleCheck ${schemFilePaths[$idx]}
 	if [ $? -eq 0 ]; then
 		# Generate Deliverables
-		generatePdf ${schemFilePaths[$idx]} $outDir
-		generateBom ${schemFilePaths[$idx]} $outDir
-		generateSvg ${schemFilePaths[$idx]} $outDir
-		#git add ./$outDir
+		exportSchPdf ${schemFilePaths[$idx]} $outDir
+		exportSchBom ${schemFilePaths[$idx]} $outDir
+		exportSchSvg ${schemFilePaths[$idx]} $outDir
+		git add ./$outDir
 	fi
 	
 	
@@ -202,12 +203,12 @@ for idx in "${!boardFilePaths[@]}"
 do
 	# Check if the board passes Rule Check
 	ruleCheck ${boardFilePaths[$idx]}
-	if [ $? -eq 0 ]; then
+	if [ $? -eq 1 ]; then
 		#Generate Deliverables
-		exportSvg ${boardFilePaths[$idx]} $outDir
-		exportPdf ${boardFilePaths[$idx]} $outDir
-		exportGbs ${boardFilePaths[$idx]} $outDir
-		#git add ./$outDir
+		exportBrdPdf ${boardFilePaths[$idx]} $outDir
+		exportBrdSvg ${boardFilePaths[$idx]} $outDir
+		exportBrdGbs ${boardFilePaths[$idx]} $outDir
+		git add ./$outDir
 	fi
 done
 
