@@ -1,0 +1,28 @@
+### Footprint positions - created on 2025-04-30T01:52:42-0700 ###
+### Printed by KiCad version 9.0.1
+## Unit = inches, Angle = deg.
+## Side : All
+# Ref     Val                     Package                                                       PosX       PosY       Rot  Side
+D1        LED                     LED_0201_0603Metric                                         6.3714    -2.9283    0.0000  top
+D2        LED                     LED_0201_0603Metric                                         6.3714    -2.9972    0.0000  top
+D3        LED                     LED_0201_0603Metric                                         6.3714    -3.0661    0.0000  top
+D4        LED                     LED_D3.0mm_Horizontal_O3.81mm_Z10.0mm                       5.4991    -3.5153    0.0000  top
+D5        LED                     LED_D3.0mm_Horizontal_O3.81mm_Z10.0mm                       5.7357    -3.5153    0.0000  top
+D6        LED                     LED_D3.0mm                                                  5.9700    -3.5546    0.0000  top
+D7        LED                     LED_D3.0mm                                                  5.9700    -3.7700    0.0000  top
+J1        Conn_01x08_MountingPin  Molex_CLIK-Mate_502494-0870_1x08-1MP_P2.00mm_Horizontal     6.9245    -3.3460    0.0000  top
+R1        R_US                    R_0402_1005Metric_Pad0.72x0.64mm_HandSolder                 6.2495    -2.9330    0.0000  top
+R2        R_US                    R_0402_1005Metric_Pad0.72x0.64mm_HandSolder                 6.2495    -3.0113    0.0000  top
+R3        R_US                    R_0402_1005Metric_Pad0.72x0.64mm_HandSolder                 6.2495    -3.0897    0.0000  top
+R4        R_US                    R_0402_1005Metric_Pad0.72x0.64mm_HandSolder                 6.2495    -3.1680    0.0000  top
+R5        R_US                    R_0402_1005Metric_Pad0.72x0.64mm_HandSolder                 6.2495    -3.2464    0.0000  top
+R6        R_US                    R_Axial_DIN0918_L18.0mm_D9.0mm_P25.40mm_Horizontal          3.5692    -3.1015    0.0000  top
+R7        R_US                    R_Axial_DIN0918_L18.0mm_D9.0mm_P25.40mm_Horizontal          3.5692    -3.5169    0.0000  top
+R8        R_US                    R_Axial_DIN0918_L18.0mm_D9.0mm_P25.40mm_Horizontal          3.5692    -3.9322    0.0000  top
+R9        R_US                    R_Axial_Power_L75.0mm_W9.0mm_P86.36mm                       3.5692    -2.2708    0.0000  top
+R10       R_US                    R_Axial_Power_L60.0mm_W14.0mm_P10.16mm_Vertical             4.9531    -3.1999    0.0000  top
+R11       R_US                    R_Axial_Power_L48.0mm_W12.5mm_P10.16mm_Vertical             5.7074    -3.1704    0.0000  top
+R12       R_US                    R_Bare_Metal_Element_L16.3mm_W4.8mm_P15.30mm                4.7365    -3.6310    0.0000  top
+R13       R_US                    R_Axial_Power_L75.0mm_W9.0mm_P81.28mm                       3.5692    -2.6861    0.0000  top
+SW1       SW_SPDT                 SW_XKB_DM1-16UC-1                                           6.5800    -4.2200    0.0000  top
+## End

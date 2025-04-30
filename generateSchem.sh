@@ -139,7 +139,7 @@ ruleCheck(){
 	
 	
 	if [ "${ext[-1]}" = "kicad_sch" ]; then
-		kicad-cli sch erc $filePath --exit-code-violations
+		kicad-cli sch erc $filePath --exit-code-violations --severity-error
 		status=$?
 		echo
 		if [ $status -eq 5 ]; then
@@ -166,6 +166,8 @@ ruleCheck(){
 #Find source files, it must match its parent folder's name
 schemFilePaths=$(findExtension "kicad_sch")
 boardFilePaths=$(findExtension "kicad_pcb")
+IFS=$'\n' schemFilePaths=($schemFilePaths)
+IFS=$'\n' boardFilePaths=($boardFilePaths)
 
 #declare -p schemFilePaths
 #declare -p boardFilePaths
@@ -185,7 +187,7 @@ for idx in "${!schemFilePaths[@]}"
 do
 	# Check if schematic passes Rule Check
 	ruleCheck ${schemFilePaths[$idx]}
-	if [ $? ]; then
+	if [ $? -eq 1]; then
 		break
 	fi
 	
@@ -200,7 +202,7 @@ for idx in "${!boardFilePaths[@]}"
 do
 	# Check if the board passes Rule Check
 	ruleCheck ${boardFilePaths[$idx]}
-	if [ $? ]; then
+	if [ $? -eq 1]; then
 		break
 	fi
 	
