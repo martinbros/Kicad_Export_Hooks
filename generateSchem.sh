@@ -3,80 +3,105 @@
 #TODO longterm
 # - if multiple PCBs in repo, save different deliveries
 
-# Input Arguments
-#vars=("$@")
-#inputDirect="${vars[0]}" # Where the kicad files can be found
-#output="${vars[1]}" # Directory to put exports
+output="release" # Directory to put exports
 
-output="delivery" # Directory to put exports
-#Find schematic file, it must match its parent folder's name
+generateBom(){
+	local schemPath=$1
+	local outputDirectory=$2
+	IFS='/' read -a directories <<< $1
+	IFS='.' read -a file <<< "${directories[-1]}"
+	local fileName="./$outputDirectory/${file[-2]}_bom.csv"
+	
+	if test -f "$fileName"; then  # Change to check if the file exists
+		echo "Deleting File: "$fileName
+		rm $fileName
+	fi
+	
+	kicad-cli sch export bom $schemPath -o $fileName
+	echo
+}
+
+generateSvg(){
+	local schemPath=$1
+	local outputDirectory=$2
+	IFS='/' read -a directories <<< $1
+	IFS='.' read -a file <<< "${directories[-1]}"
+	local outDir="./$outputDirectory/${file[-2]}"
+	
+	if [ -d "$outDir" ]; then
+		echo "Deleting Folder: "$outDir
+		rm -rf $outDir
+	fi
+	
+	kicad-cli sch export svg $schemPath -o $outDir
+	echo
+}
+
+generatePdf(){
+	local schemPath=$1
+	local outputDirectory=$2
+	IFS='/' read -a directories <<< $1
+	IFS='.' read -a file <<< "${directories[-1]}"
+	local fileName="./$outputDirectory/${file[-2]}_sch.pdf"
+	
+	if test -f "$fileName"; then  # Change to check if the file exists
+		echo "Deleting File: "$fileName
+		rm $fileName
+	fi
+	
+	kicad-cli sch export pdf $schemPath -o $fileName
+	echo
+}
+
+#Find schematic files, it must match its parent folder's name
 notFound=true
-readarray -d '' array < <(find -type f -name "*.kicad_sch" -print0)
+IFS=$'\n'
+array=( $(git ls-tree --full-tree --name-only -r HEAD) )  # Retrives tracked Git files
+schemFilePaths=()
+
 for key in "${!array[@]}"
 do 
+	IFS='.' read -a ext <<< "${array[$key]}"
 	IFS='/' read -a directories <<< "${array[$key]}"
 	IFS='.' read -a file <<< "${directories[-1]}"
 	
-	if [ "${directories[-2]}" = "${file[-2]}" ]; then
-		if [ "${file[-1]}" = "kicad_sch" ]; then
-			inputDirect="${file[-2]}"
-			schemPath="${array[$key]}"
-			notFound=false
+	if [ "${ext[-1]}" = "kicad_sch" ]; then  # Check if the file name has the "kicad_sch" extension
+		if [ "${#directories[@]}" -gt 1 ]; then  # Check if file is in a sub-directory
+			if [ "${directories[-2]}" = "${file[-2]}" ]; then  # Check if sub-directory name matches file name
+				inputDirect="${file[-2]}"
+				schemPath="${array[$key]}"
+				schemFilePaths+=("${array[$key]}")
+				notFound=false
+			fi
 		fi
 	fi
 done
+
+#declare -p schemFilePaths
 
 if [ $notFound = true ]; then
 	echo "Could not find schematic folder pair. Please correct"
 	exit 1
 fi
 
-#schemPath="${inputDirect}/${inputDirect}.kicad_sch" # From arguments, get sch file name
-branch="$(git rev-parse --abbrev-ref HEAD)" # Get the git branch 
+branch="$(git rev-parse --abbrev-ref HEAD)" # Get the git branch
 outDir="${output}_${branch}" # Combine argument folder and git branch
-date=$(date '+%Y%m%d-%H%M%S')
-echo ${date}
 
-#fileNames=("./$outDir/${date}${inputDirect}_sch.pdf" "./$outDir/${date}${inputDirect}_bom.csv" "./$outDir")
-fileNames=("./$outDir/${inputDirect}_sch.pdf" "./$outDir/${inputDirect}_bom.csv" "./$outDir")
-cmdList=("kicad-cli sch export pdf $schemPath -o " "kicad-cli sch export bom $schemPath -o " "kicad-cli sch export svg $schemPath -o ")
-deleteExt=("*sch.pdf" "*bom.csv" "*.svg")
-
-#Run ERC
-kicad-cli sch erc $schemPath --exit-code-violations
-status=$?
-if [ $status -eq 5 ]; then
-	echo "ERC has errors. Please correct"
-	exit 1
-fi
-
-echo "output folder: $outDir"
-echo
-
-if [ -d "$outDir" ]; then
-	echo "$outDir exists"
-	echo
+for idx in "${!schemFilePaths[@]}"
+do
+	# Check if schematic passes ERC
+	kicad-cli sch erc $schemPath --exit-code-violations
+	echo 
+	status=$?
+	if [ $status -eq 5 ]; then
+		echo "ERC has errors. Please correct"
+		exit 1
+	fi
 	
-	for key in "${!deleteExt[@]}"
-	do
-		echo "Delete array val: ${deleteExt[$key]}"
-		file=$(find . -path "*/${outDir}/${deleteExt[$key]}")
-		echo "$file"
-		rm $file
-		
-		${cmdList[$key]}${fileNames[$key]}
-		#$(git mv ${file} ${fileNames[$key]})
-		echo
-	done
-	$(git add "./$outDir")
-else
-	echo "Making Directory: $outDir"
-	mkdir "$outDir"
+	# Generate Deliverables
+	generatePdf ${schemFilePaths[$idx]} $outDir
+	generateBom ${schemFilePaths[$idx]} $outDir
+	generateSvg ${schemFilePaths[$idx]} $outDir
 	
-	for key in "${!fileNames[@]}"
-	do
-		${cmdList[$key]}${fileNames[$key]} # This works
-		echo
-	done
-	$(git add "./$outDir")
-fi
+	git add ./$outDir
+done
