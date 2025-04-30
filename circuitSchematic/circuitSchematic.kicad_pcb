@@ -7659,6 +7659,19 @@
 			(justify left bottom)
 		)
 	)
+	(gr_text "Change 2"
+		(at 145.288 48.006 0)
+		(layer "F.SilkS")
+		(uuid "b91bc875-b55a-420c-91ff-9ee5aed82f15")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+	)
 	(segment
 		(start 146.889 90.489)
 		(end 151.437 90.489)

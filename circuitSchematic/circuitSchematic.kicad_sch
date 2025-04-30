@@ -1209,6 +1209,16 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "change 2"
+		(exclude_from_sim no)
+		(at 195.58 156.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "14a23bb3-ed05-407d-9965-dc7a5911e4a9")
+	)
 	(text "RP1 Notes:\n- No mechanical mounting holes"
 		(exclude_from_sim no)
 		(at 31.496 151.384 0)
