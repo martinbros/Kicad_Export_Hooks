@@ -187,30 +187,28 @@ for idx in "${!schemFilePaths[@]}"
 do
 	# Check if schematic passes Rule Check
 	ruleCheck ${schemFilePaths[$idx]}
-	if [ $? -eq 1 ]; then
-		break
+	if [ $? -eq 0 ]; then
+		# Generate Deliverables
+		generatePdf ${schemFilePaths[$idx]} $outDir
+		generateBom ${schemFilePaths[$idx]} $outDir
+		generateSvg ${schemFilePaths[$idx]} $outDir
+		#git add ./$outDir
 	fi
 	
-	# Generate Deliverables
-	generatePdf ${schemFilePaths[$idx]} $outDir
-	generateBom ${schemFilePaths[$idx]} $outDir
-	generateSvg ${schemFilePaths[$idx]} $outDir
-	git add ./$outDir
+	
 done
 
 for idx in "${!boardFilePaths[@]}"
 do
 	# Check if the board passes Rule Check
 	ruleCheck ${boardFilePaths[$idx]}
-	if [ $? -eq 1 ]; then
-		break
+	if [ $? -eq 0 ]; then
+		#Generate Deliverables
+		exportSvg ${boardFilePaths[$idx]} $outDir
+		exportPdf ${boardFilePaths[$idx]} $outDir
+		exportGbs ${boardFilePaths[$idx]} $outDir
+		#git add ./$outDir
 	fi
-	
-	#Generate Deliverables
-	exportSvg ${boardFilePaths[$idx]} $outDir
-	exportPdf ${boardFilePaths[$idx]} $outDir
-	exportGbs ${boardFilePaths[$idx]} $outDir
-	git add ./$outDir
 done
 
 
