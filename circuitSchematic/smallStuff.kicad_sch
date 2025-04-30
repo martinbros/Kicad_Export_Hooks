@@ -205,7 +205,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "01aa875e-c538-4bc3-a1cb-5f03e39c5771")
-		(property "Reference" "D?"
+		(property "Reference" "D11"
 			(at 91.1225 96.52 0)
 			(effects
 				(font
@@ -288,7 +288,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "191d3c7a-5fa5-4adf-b1e9-c7bd0212f67d")
-		(property "Reference" "D?"
+		(property "Reference" "D8"
 			(at 93.6625 54.61 0)
 			(effects
 				(font
@@ -371,7 +371,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3adbe8a5-de75-42ae-9eba-8849f6798080")
-		(property "Reference" "D?"
+		(property "Reference" "D14"
 			(at 121.6025 59.69 0)
 			(effects
 				(font
@@ -454,7 +454,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "73e53fc2-978b-44ec-964e-19f36f588d6f")
-		(property "Reference" "D?"
+		(property "Reference" "D10"
 			(at 92.3925 82.55 0)
 			(effects
 				(font
@@ -537,7 +537,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "83289ba7-b74f-4885-b432-98c845deb2e1")
-		(property "Reference" "D?"
+		(property "Reference" "D13"
 			(at 120.3325 46.99 0)
 			(effects
 				(font
@@ -620,7 +620,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8dc56108-aefd-4a94-bdfe-7b47667637a0")
-		(property "Reference" "D?"
+		(property "Reference" "D9"
 			(at 93.6625 66.04 0)
 			(effects
 				(font
@@ -703,7 +703,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "90c63dd9-8828-4456-b1b8-efa01eb9cd77")
-		(property "Reference" "D?"
+		(property "Reference" "D12"
 			(at 88.5825 111.76 0)
 			(effects
 				(font
@@ -786,7 +786,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9c390b0b-2479-482b-a270-d4ba8b9deda1")
-		(property "Reference" "D?"
+		(property "Reference" "D16"
 			(at 120.3325 91.44 0)
 			(effects
 				(font
@@ -869,7 +869,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b596e6cb-f5a7-4a7c-8835-577e0d1b548d")
-		(property "Reference" "D?"
+		(property "Reference" "D15"
 			(at 120.3325 76.2 0)
 			(effects
 				(font
@@ -1021,6 +1021,48 @@
 				(path "/0de20c6f-f7d8-409a-8a6d-1c9398807ce5/6790bd0e-c94e-4d6b-8738-0205c76d9055"
 					(reference "D?")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet
+		(at 190.5 95.25)
+		(size 57.15 16.51)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "92559356-f10f-4d94-bc11-1220b823c3a2")
+		(property "Sheetname" "smallerStuff"
+			(at 190.5 94.5384 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "smallerStuff.kicad_sch"
+			(at 190.5 112.3446 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "circuitSchematic"
+				(path "/0de20c6f-f7d8-409a-8a6d-1c9398807ce5/6790bd0e-c94e-4d6b-8738-0205c76d9055"
+					(page "3")
 				)
 			)
 		)
