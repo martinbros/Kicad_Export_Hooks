@@ -86,7 +86,8 @@ exportBrdPdf(){
 		rm $fileName
 	fi
 	
-	kicad-cli pcb export pdf $schemPath -o $fileName -l "B.Cu,F.Cu,B.Silkscreen,F.Silkscreen,Edge.Cuts" --mode-single --ibt
+	kicad-cli pcb export pdf $schemPath -o $outputDirectory -l "F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,Edge.Cuts" --mode-single --ibt --mode-multipage
+	mv "./$outputDirectory/${file[-2]}.pdf" "./$outputDirectory/${file[-2]}_brd.pdf"  # --mode-multipage saves to directory instead of direct file path, need to rename after export
 	echo
 }
 

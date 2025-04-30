@@ -6157,6 +6157,48 @@
 			)
 		)
 	)
+	(sheet
+		(at 233.68 76.2)
+		(size 36.83 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "6790bd0e-c94e-4d6b-8738-0205c76d9055")
+		(property "Sheetname" "smallStuff"
+			(at 233.68 75.4884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "smallStuff.kicad_sch"
+			(at 233.68 90.7546 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "circuitSchematic"
+				(path "/0de20c6f-f7d8-409a-8a6d-1c9398807ce5"
+					(page "2")
+				)
+			)
+		)
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")

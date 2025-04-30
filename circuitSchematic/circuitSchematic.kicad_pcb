@@ -7646,6 +7646,19 @@
 		(layer "Edge.Cuts")
 		(uuid "035d5e52-26e3-4c90-b97f-307a16076a3a")
 	)
+	(gr_text "Change PDF"
+		(at 179.07 48.006 0)
+		(layer "F.SilkS")
+		(uuid "28a0ec64-89a6-4634-b230-fdc9fbc32ee5")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+				(bold yes)
+			)
+			(justify left bottom mirror)
+		)
+	)
 	(gr_text "Change 1"
 		(at 131.826 44.45 0)
 		(layer "F.SilkS")
