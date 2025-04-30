@@ -70,7 +70,7 @@ exportBrdSvg(){
 		rm -rf $outDir
 	fi
 	
-	kicad-cli pcb export svg $schemPath -o $outDir -l "B.Cu,F.Cu,B.Silkscreen,F.Silkscreen,Edge.Cuts" --mode-multi --exclude-drawing-sheet --fit-page-to-board
+	kicad-cli pcb export svg $schemPath -o $outDir -l "B.Cu,F.Cu,B.Silkscreen,F.Silkscreen,Edge.Cuts" --mode-multi --exclude-drawing-sheet --fit-page-to-board --black-and-white
 	echo
 }
 
