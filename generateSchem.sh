@@ -187,7 +187,7 @@ for idx in "${!schemFilePaths[@]}"
 do
 	# Check if schematic passes Rule Check
 	ruleCheck ${schemFilePaths[$idx]}
-	if [ $? -eq 1]; then
+	if [ $? -eq 1 ]; then
 		break
 	fi
 	
@@ -202,7 +202,7 @@ for idx in "${!boardFilePaths[@]}"
 do
 	# Check if the board passes Rule Check
 	ruleCheck ${boardFilePaths[$idx]}
-	if [ $? -eq 1]; then
+	if [ $? -eq 1 ]; then
 		break
 	fi
 	
