@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 
 #TODO longterm
-# - if multiple PCBs in repo, save different deliveries
+# - Figure out how adding date works
+# - Only generate if there is a Change
+#	- Easy for parent schematic, need to figure out how changes in sub-pages can be linked back to parent
 
 output="release" # Directory to put exports
 
@@ -56,6 +58,59 @@ generatePdf(){
 	echo
 }
 
+exportSvg(){
+	local schemPath=$1
+	local outputDirectory=$2
+	IFS='/' read -a directories <<< $1
+	IFS='.' read -a file <<< "${directories[-1]}"
+	local fileName="./$outputDirectory/${file[-2]}_brd.svg"
+	
+	if test -f "$fileName"; then  # Change to check if the file exists
+		echo "Deleting File: "$fileName
+		rm $fileName
+	fi
+	
+	kicad-cli pcb export svg $schemPath -o $fileName -l "B.Cu,F.Cu,B.Silkscreen,F.Silkscreen,Edge.Cuts" --mode-single
+	echo
+}
+
+exportPdf(){
+	local schemPath=$1
+	local outputDirectory=$2
+	IFS='/' read -a directories <<< $1
+	IFS='.' read -a file <<< "${directories[-1]}"
+	local fileName="./$outputDirectory/${file[-2]}_brd.pdf"
+	
+	if test -f "$fileName"; then  # Change to check if the file exists
+		echo "Deleting File: "$fileName
+		rm $fileName
+	fi
+	
+	kicad-cli pcb export pdf $schemPath -o $fileName -l "B.Cu,F.Cu,B.Silkscreen,F.Silkscreen,Edge.Cuts" --mode-single --ibt
+	echo
+}
+
+exportGbs(){
+	local schemPath=$1
+	local outputDirectory=$2
+	IFS='/' read -a directories <<< $1
+	IFS='.' read -a file <<< "${directories[-1]}"
+	local outDir="./$outputDirectory/gbs_${file[-2]}"
+	
+	if [ -d "$outDir" ]; then
+		echo "Deleting Folder: "$outDir
+		rm -rf $outDir
+	fi
+	
+	kicad-cli pcb export gerbers $schemPath -o $outDir --board-plot-params
+	echo
+	kicad-cli pcb export drill $schemPath -o $outDir
+	echo
+	kicad-cli pcb export pos $schemPath -o $outDir"/${file[-2]}.pos"
+	echo
+	
+}
+
 findExtension(){
 	local extension=$1
 	
@@ -80,38 +135,80 @@ findExtension(){
 
 ruleCheck(){
 	local filePath=$1
-
-	kicad-cli sch erc $filePath --exit-code-violations
-	echo 
-	status=$?
-	if [ $status -eq 5 ]; then
-		echo "ERC has errors. Please correct"
-		exit 1
+	IFS='.' read -a ext <<< "$filePath"
+	
+	
+	if [ "${ext[-1]}" = "kicad_sch" ]; then
+		kicad-cli sch erc $filePath --exit-code-violations
+		status=$?
+		echo
+		if [ $status -eq 5 ]; then
+			echo "ERC has errors. Please correct: "$filePath
+			echo
+			return 1
+		fi
+		return 0
+	fi
+	
+	if [ "${ext[-1]}" = "kicad_pcb" ]; then
+		kicad-cli pcb drc $filePath --exit-code-violations --severity-error
+		status=$?
+		echo
+		if [ $status -eq 5 ]; then
+			echo "DRC has errors. Please correct: "$filePath
+			echo
+			return 1
+		fi
+		return 0
 	fi
 }
+
 #Find source files, it must match its parent folder's name
 schemFilePaths=$(findExtension "kicad_sch")
 boardFilePaths=$(findExtension "kicad_pcb")
 
+#declare -p schemFilePaths
 #declare -p boardFilePaths
 
 if [ "${#schemFilePaths[@]}" -lt 1 ]; then
-	echo "Could not find source files. Please correct"
-	exit 1
+	if [ "${#boardFilePaths[@]}" -lt 1 ]; then
+		echo "Could not find source files. Please correct"
+		echo
+		exit 0
+	fi
 fi
 
-branch="$(git rev-parse --abbrev-ref HEAD)" # Get the git branch
+branch="$(git rev-parse --abbrev-ref HEAD)" # Get the Git branch
 outDir="${output}_${branch}" # Combine argument folder and git branch
 
 for idx in "${!schemFilePaths[@]}"
 do
 	# Check if schematic passes Rule Check
 	ruleCheck ${schemFilePaths[$idx]}
+	if [ $? ]; then
+		break
+	fi
 	
 	# Generate Deliverables
 	generatePdf ${schemFilePaths[$idx]} $outDir
 	generateBom ${schemFilePaths[$idx]} $outDir
 	generateSvg ${schemFilePaths[$idx]} $outDir
-	
 	git add ./$outDir
 done
+
+for idx in "${!boardFilePaths[@]}"
+do
+	# Check if the board passes Rule Check
+	ruleCheck ${boardFilePaths[$idx]}
+	if [ $? ]; then
+		break
+	fi
+	
+	#Generate Deliverables
+	exportSvg ${boardFilePaths[$idx]} $outDir
+	exportPdf ${boardFilePaths[$idx]} $outDir
+	exportGbs ${boardFilePaths[$idx]} $outDir
+	git add ./$outDir
+done
+
+
