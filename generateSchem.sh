@@ -13,15 +13,22 @@ exportSchBom(){
 	IFS='/' read -a directories <<< $1
 	IFS='.' read -a file <<< "${directories[-1]}"
 	local fileName="./$outputDirectory/${file[-2]}_bom.csv"
+	local fileNameOrder="./$outputDirectory/${file[-2]}_bomOrder.csv"
 	
 	if test -f "$fileName"; then  # Change to check if the file exists
 		echo "Deleting File: "$fileName
 		rm $fileName
 	fi
+	
+	if test -f "$fileNameOrder"; then  # Change to check if the file exists
+		echo "Deleting File: "$fileNameOrder
+		rm $fileNameOrder
+	fi
 		
 	#kicad-cli sch export bom circuitSchematic/circuitSchematic.kicad_sch --fields 'Reference,Value,Footprint,${QUANTITY},${DNP},MFG,MPN' --labels 'Refs,Value,Footprint,Qty,DNP,Manufacturer,Manufacturer Part Number'
 	#kicad-cli sch export bom circuitSchematic/circuitSchematic.kicad_sch --fields 'Reference,Value,${QUANTITY},${DNP},MFG,MPN' --labels 'Refs,Value,Qty,DNP,Manufacturer,Manufacturer Part Number' --group-by "MPN"
 	kicad-cli sch export bom $schemPath -o $fileName --fields '*'
+	kicad-cli sch export bom $schemPath -o $fileNameOrder --fields '${QUANTITY},MPN,MFG,Reference' --group-by "MPN"
 
 	echo
 }
