@@ -272,7 +272,7 @@ ruleCheck(){
 pairPathToId  # Generate paths and UUID pairing
 findParentsAndPairPath  # Identify parents UUID, pair UUID to path
 pairSheetToParentPath  # Pair diff sheet to parent path
-declare -p globUpdatePath
+#declare -p globUpdatePath
 
 #schemFilePaths=$(findExtension "kicad_sch")
 #IFS=$'\n' schemFilePaths=($schemFilePaths)
