@@ -43,4 +43,26 @@ https://github.com/mjsottile/sfsexp
 # Take 3
 ## From tracked git files, reduce to ".kicad_pro"
 - Two arrays, one save .kicad_pro path, the other the parent sheet UUID found using grep -E '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' circuitCruiseButtonAndIndicator.kicad_pro
-- 
+
+# Take 4
+## Get all sheets UUIDs, save to array
+## Get all sheets paths, save to array
+## Create array of same length as sheets array, this is where parent indexes will be saved
+## Iterate through kicad_pro files
+	- Determine parent UUID
+	- Find parent UUID index in UUID array
+	- Find sheet UUID index in UUID array
+	- in the parent array, save the parent UUID index in the same location as the sheet
+
+UUID=(ad831-cdk-1	a1e93-di1-4		be5ke-3fi-1		adu22-d12-d)<- UUIDs
+path=(sheet/.sch 	sheet1.sch 		fold/.sch 		fold2/.sch)	<- paths of schematics
+prnt=(0 			1 				1  				0) 			<-Number stored here points to the index of the parent
+
+# Take 5
+it looks like the UUID found in the pro file only matches the root sheet identifier at the top of the schematic file. the UUID found in the pro file for all sub sheets _does not_ match the UUID at the top of the schematic file. 
+## Identify the parent sheets from .pro files
+	- Save IDs and paths to a list
+## Get sheets which changes from GIT
+## Iterate through sheets
+	- Iterate through parents, find a match in UUID
+	- Add Parent path to things to be updated
