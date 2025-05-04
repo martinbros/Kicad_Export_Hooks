@@ -475,6 +475,16 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "added text"
+		(exclude_from_sim no)
+		(at 101.6 135.89 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "68b8288e-92cd-46f7-8212-cc061be6f1e6")
+	)
 	(wire
 		(pts
 			(xy 118.11 105.41) (xy 118.11 102.87)

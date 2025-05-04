@@ -9,7 +9,8 @@ declare -a globParentUUID=()
 declare -a globUpdatePath=()
 
 trackedFiles=( $(git ls-tree --full-tree --name-only -r HEAD) )  # Retrieves tracked Git files
-#declare -p trackedFiles
+diffedFiles=( $(git diff --name-only) )  # Retrieves files that have made changes
+#declare -p diffedFiles
 
 pairPathToId(){
 
@@ -79,15 +80,16 @@ identifyPath(){
 	do
 		# Retrieve array of UUIDs
 		local foundUUID=($(grep -P ${globParentUUID[$idx]} $schPath -o))
+		#declare -p foundUUID
 		
-		if [ "${#foundUUID[@]}" > 0 ]; then
+		if [ "${#foundUUID[@]}" != 0 ]; then
 			globUpdatePath+=(${globParentPath[$idx]})
 		fi
 	done
 }
 
 pairSheetToParentPath(){
-	for idx in "${!trackedFiles[@]}" # <Change to "git changed files" instead of all tracked
+	for idx in "${!diffedFiles[@]}" # <Change to "git changed files" instead of all tracked
 	do
 		IFS='.' read -a ext <<< "${trackedFiles[$idx]}"  # Get file's extension
 		
@@ -101,7 +103,7 @@ pairSheetToParentPath(){
 
 pairPathToId  # Generate paths and UUID pairing
 findParentsAndPairPath  # Identify parents UUID, pair UUID to path
-pairSheetToParentPath  # Pair sheet to parent path
+pairSheetToParentPath  # Pair diff sheet to parent path
 
 
 #declare -p globPaths
@@ -113,6 +115,7 @@ echo
 echo All schematic files tracked 
 for idx in "${!globPaths[@]}"
 do
+	#echo ${globPaths[$idx]} : ${globUUID[$idx]} : ${globUpdatePath[$idx]}
 	echo ${globPaths[$idx]} : ${globUUID[$idx]}
 done
 echo
@@ -124,8 +127,9 @@ do
 done
 echo
 
-echo Sheets to be updated
+echo All Sheets to be updated
 for idx in "${!globUpdatePath[@]}"
 do
 	echo ${globUpdatePath[$idx]}
 done
+echo
