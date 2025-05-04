@@ -4200,7 +4200,7 @@
 		(layer "Edge.Cuts")
 		(uuid "72e4cc00-0d9a-4b3b-923a-8b2b20311a16")
 	)
-	(gr_text "adding Text"
+	(gr_text "Changing Text"
 		(at 163.576 33.528 0)
 		(layer "F.SilkS")
 		(uuid "27d657c2-65f3-4eaa-ba61-de0ae81fc2ae")
@@ -4210,7 +4210,7 @@
 				(thickness 0.3)
 				(bold yes)
 			)
-			(justify left bottom mirror)
+			(justify left bottom)
 		)
 	)
 	(segment
