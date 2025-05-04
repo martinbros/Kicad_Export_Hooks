@@ -4201,7 +4201,7 @@
 		(uuid "72e4cc00-0d9a-4b3b-923a-8b2b20311a16")
 	)
 	(gr_text "Changing Text"
-		(at 163.576 33.528 0)
+		(at 145.288 40.64 0)
 		(layer "F.SilkS")
 		(uuid "27d657c2-65f3-4eaa-ba61-de0ae81fc2ae")
 		(effects
