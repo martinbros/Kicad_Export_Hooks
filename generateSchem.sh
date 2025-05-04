@@ -217,16 +217,11 @@ exportBrdGbs(){
 	echo
 	kicad-cli pcb export pos $schemPath -o $outDir"/${file[-2]}.pos"
 	echo
-	
 }
 
 findExtension(){
 	local extension=$1
 	
-	IFS=$'\n'
-	#array=( $(git ls-tree --full-tree --name-only -r HEAD) )  # Retrieves tracked Git files
-	#array=( $(git diff --name-only) )  # Retrieves files that have made changes
-
 	for key in "${!diffedFiles[@]}"
 	do 
 		IFS='.' read -a ext <<< "${diffedFiles[$key]}"
