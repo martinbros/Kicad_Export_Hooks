@@ -98,10 +98,10 @@ identifyPath(){
 pairSheetToParentPath(){
 	for idx in "${!diffedFiles[@]}" # <Change to "git changed files" instead of all tracked
 	do
-		IFS='.' read -a ext <<< "${trackedFiles[$idx]}"  # Get file's extension
+		IFS='.' read -a ext <<< "${diffedFiles[$idx]}"  # Get file's extension
 		
 		if [ "${ext[-1]}" = "kicad_sch" ]; then  # If the file is a schematic file
-			identifyPath ${trackedFiles[$idx]}
+			identifyPath ${diffedFiles[$idx]}
 		fi
 	done
 
@@ -277,6 +277,7 @@ ruleCheck(){
 pairPathToId  # Generate paths and UUID pairing
 findParentsAndPairPath  # Identify parents UUID, pair UUID to path
 pairSheetToParentPath  # Pair diff sheet to parent path
+declare -p globUpdatePath
 
 #schemFilePaths=$(findExtension "kicad_sch")
 #IFS=$'\n' schemFilePaths=($schemFilePaths)
@@ -287,8 +288,8 @@ IFS=$'\n' boardFilePaths=($boardFilePaths)
 #declare -p schemFilePaths
 #declare -p boardFilePaths
 
-if [ "${#globUpdatePath[@]}" -lt 1 ]; then
-	if [ "${#boardFilePaths[@]}" -lt 1 ]; then
+if [ "${#globUpdatePath[@]}" = 0 ]; then
+	if [ "${#boardFilePaths[@]}" = 0 ]; then
 		echo "################Could not find source files. Please correct"
 		echo
 		exit 0

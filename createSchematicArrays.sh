@@ -91,10 +91,10 @@ identifyPath(){
 pairSheetToParentPath(){
 	for idx in "${!diffedFiles[@]}" # <Change to "git changed files" instead of all tracked
 	do
-		IFS='.' read -a ext <<< "${trackedFiles[$idx]}"  # Get file's extension
+		IFS='.' read -a ext <<< "${diffedFiles[$idx]}"  # Get file's extension
 		
 		if [ "${ext[-1]}" = "kicad_sch" ]; then  # If the file is a schematic file
-			identifyPath ${trackedFiles[$idx]}
+			identifyPath ${diffedFiles[$idx]}
 		fi
 	done
 

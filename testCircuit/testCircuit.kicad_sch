@@ -887,6 +887,16 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "test text"
+		(exclude_from_sim no)
+		(at 232.41 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "38d5199d-044d-47ad-acbd-e4fc61e27f6f")
+	)
 	(junction
 		(at 190.5 76.2)
 		(diameter 0)
