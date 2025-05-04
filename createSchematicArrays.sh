@@ -1,13 +1,17 @@
 #!/bin/bash
 #https://stackoverflow.com/questions/16860877/remove-an-element-from-a-bash-array
 declare -a globPaths=()
-declare -a globParent=()
-declare -a globUUIDs=()
+declare -a globUUID=()
+
+declare -a globParentPath=()
+declare -a globParentUUID=()
+
+declare -a globUpdatePath=()
 
 trackedFiles=( $(git ls-tree --full-tree --name-only -r HEAD) )  # Retrieves tracked Git files
 #declare -p trackedFiles
 
-findPathsAndIds(){
+pairPathToId(){
 
 	for idx in "${!trackedFiles[@]}"
 	do
@@ -15,24 +19,16 @@ findPathsAndIds(){
 		
 		if [ "${ext[-1]}" = "kicad_sch" ]; then  # If the file is a schematic
 			# Get the first UUID in sheet, add it to array
-			globUUIDs+=($(grep -P [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} ${trackedFiles[$idx]} -o | head -1))
+			globUUID+=($(grep -P [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} ${trackedFiles[$idx]} -o | head -1))
 			
 			# Add the path to the array
 			globPaths+=(${trackedFiles[$idx]})
 		fi
 	done
-
-	# Fill globParent so that it is the same size as the others
-	for ix in "${!globPaths[@]}"
-	do
-		globParent+=("idx")
-	done
 }
 
 identifyParent(){
 	local proPath=$1
-	local parentUUID="notFound"
-	local parentIndex="notFound"
 
 	# Retrieve array of UUIDs
 	local sheetsUUID=($(grep -P [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} $proPath -o))
@@ -47,28 +43,24 @@ identifyParent(){
 	for keyName in "${!sheetsName[@]}"
 	do
 		if [ ${sheetsName[$keyName]} = "\"Root\"" ]; then  # Identify which element is the parent sheet
-			parentUUID=${sheetsUUID[$keyName]}
+			globParentUUID+=(${sheetsUUID[$keyName]})
+
+			# Iterate through the "globUUID" and find the ID that matches
+			for idx in "${!globUUID[@]}"
+			do
+				if [ ${globUUID[$idx]} = ${sheetsUUID[$keyName]} ]; then  # Identify the found ID matches the large source
+					globParentPath+=(${globPaths[$idx]})
+				fi
+			done
 		fi
 	done
 	
 	######################
 	# Put in an exception here if root was not found
 	######################
-		
-	# Find the index of the parent UUID in "globUUIDs"
-	for keyID in "${!globUUIDs[@]}"
-	do
-		if [ ${globUUIDs[$keyID]} = $parentUUID ]; then
-			parentIndex=$keyID			
-		fi
-	done
-
-	######################
-	# Put in an exception here if parent index could not be identified
-	######################
 }
 
-findParents(){
+findParentsAndPairPath(){
 	for idx in "${!trackedFiles[@]}"
 	do
 		IFS='.' read -a ext <<< "${trackedFiles[$idx]}"  # Get file's extension
@@ -79,15 +71,61 @@ findParents(){
 	done
 }
 
-findPathsAndIds
-findParents
+identifyPath(){
+	local schPath=$1
+
+	# Iterate through the parent UUID, identify if UUID is in schematic
+	for idx in "${!globParentUUID[@]}"
+	do
+		# Retrieve array of UUIDs
+		local foundUUID=($(grep -P ${globParentUUID[$idx]} $schPath -o))
+		
+		if [ "${#foundUUID[@]}" > 0 ]; then
+			globUpdatePath+=(${globParentPath[$idx]})
+		fi
+	done
+}
+
+pairSheetToParentPath(){
+	for idx in "${!trackedFiles[@]}" # <Change to "git changed files" instead of all tracked
+	do
+		IFS='.' read -a ext <<< "${trackedFiles[$idx]}"  # Get file's extension
+		
+		if [ "${ext[-1]}" = "kicad_sch" ]; then  # If the file is a schematic file
+			identifyPath ${trackedFiles[$idx]}
+		fi
+	done
+
+	IFS=" " read -r -a globUpdatePath <<< "$(tr ' ' '\n' <<< "${globUpdatePath[@]}" | sort -u | tr '\n' ' ')"  # Remove duplicate entries
+}
+
+pairPathToId  # Generate paths and UUID pairing
+findParentsAndPairPath  # Identify parents UUID, pair UUID to path
+pairSheetToParentPath  # Pair sheet to parent path
+
 
 #declare -p globPaths
 #declare -p globParent
-#declare -p globUUIDs
+#declare -p globParentUUID
 
+
+echo
+echo All schematic files tracked 
 for idx in "${!globPaths[@]}"
 do
-	echo ${globPaths[$idx]} : ${globUUIDs[$idx]} : ${globParent[$idx]}
+	echo ${globPaths[$idx]} : ${globUUID[$idx]}
 done
 echo
+
+echo All parent sheets
+for idx in "${!globParentPath[@]}"
+do
+	echo ${globParentPath[$idx]} : ${globParentUUID[$idx]}
+done
+echo
+
+echo Sheets to be updated
+for idx in "${!globUpdatePath[@]}"
+do
+	echo ${globUpdatePath[$idx]}
+done
