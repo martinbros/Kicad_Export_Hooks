@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+source createSchematicArrays.sh
 
 #TODO longterm
 # - Figure out how adding date works
@@ -6,107 +7,6 @@
 #	- Easy for parent schematic, need to figure out how changes in sub-pages can be linked back to parent
 
 output="release" # Directory to put exports
-
-declare -a globPaths=()
-declare -a globUUID=()
-
-declare -a globParentPath=()
-declare -a globParentUUID=()
-
-declare -a globUpdatePath=()
-
-trackedFiles=( $(git ls-tree --full-tree --name-only -r HEAD) )  # Retrieves tracked Git files
-diffedFiles=( $(git diff --name-only) )  # Retrieves files that have made changes
-#declare -p diffedFiles
-
-pairPathToId(){
-
-	for idx in "${!trackedFiles[@]}"
-	do
-		IFS='.' read -a ext <<< "${trackedFiles[$idx]}"  # Get file's extension
-		
-		if [ "${ext[-1]}" = "kicad_sch" ]; then  # If the file is a schematic
-			# Get the first UUID in sheet, add it to array
-			globUUID+=($(grep -P [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} ${trackedFiles[$idx]} -o | head -1))
-			
-			# Add the path to the array
-			globPaths+=(${trackedFiles[$idx]})
-		fi
-	done
-}
-
-identifyParent(){
-	local proPath=$1
-
-	# Retrieve array of UUIDs
-	local sheetsUUID=($(grep -P [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} $proPath -o))
-	
-	# Retrieve array of sheet names
-	local sheetsName=($(awk '/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/{getline; print}' $proPath))
-	
-	#declare -p sheetsUUID
-	#declare -p sheetsName
-
-	# Iterate through the sheets found in the project file, identify the parent UUID
-	for keyName in "${!sheetsName[@]}"
-	do
-		if [ ${sheetsName[$keyName]} = "\"Root\"" ]; then  # Identify which element is the parent sheet
-			globParentUUID+=(${sheetsUUID[$keyName]})
-
-			# Iterate through the "globUUID" and find the ID that matches
-			for idx in "${!globUUID[@]}"
-			do
-				if [ ${globUUID[$idx]} = ${sheetsUUID[$keyName]} ]; then  # Identify the found ID matches the large source
-					globParentPath+=(${globPaths[$idx]})
-				fi
-			done
-		fi
-	done
-	
-	######################
-	# Put in an exception here if root was not found
-	######################
-}
-
-findParentsAndPairPath(){
-	for idx in "${!trackedFiles[@]}"
-	do
-		IFS='.' read -a ext <<< "${trackedFiles[$idx]}"  # Get file's extension
-		
-		if [ "${ext[-1]}" = "kicad_pro" ]; then  # If the file is a project file
-			identifyParent ${trackedFiles[$idx]}		
-		fi
-	done
-}
-
-identifyPath(){
-	local schPath=$1
-
-	# Iterate through the parent UUID, identify if UUID is in schematic
-	for idx in "${!globParentUUID[@]}"
-	do
-		# Retrieve array of UUIDs
-		local foundUUID=($(grep -P ${globParentUUID[$idx]} $schPath -o))
-		#declare -p foundUUID
-		
-		if [ "${#foundUUID[@]}" != 0 ]; then
-			globUpdatePath+=(${globParentPath[$idx]})
-		fi
-	done
-}
-
-pairSheetToParentPath(){
-	for idx in "${!diffedFiles[@]}" # <Change to "git changed files" instead of all tracked
-	do
-		IFS='.' read -a ext <<< "${diffedFiles[$idx]}"  # Get file's extension
-		
-		if [ "${ext[-1]}" = "kicad_sch" ]; then  # If the file is a schematic file
-			identifyPath ${diffedFiles[$idx]}
-		fi
-	done
-
-	IFS=" " read -r -a globUpdatePath <<< "$(tr ' ' '\n' <<< "${globUpdatePath[@]}" | sort -u | tr '\n' ' ')"  # Remove duplicate entries
-}
 
 exportSchBom(){
 	local schemPath=$1
@@ -269,9 +169,9 @@ ruleCheck(){
 }
 
 #Find source files, it must match its parent folder's name
-pairPathToId  # Generate paths and UUID pairing
-findParentsAndPairPath  # Identify parents UUID, pair UUID to path
-pairSheetToParentPath  # Pair diff sheet to parent path
+#pairPathToId  # Generate paths and UUID pairing
+#findParentsAndPairPath  # Identify parents UUID, pair UUID to path
+#pairSheetToParentPath  # Pair diff sheet to parent path
 #declare -p globUpdatePath
 
 #schemFilePaths=$(findExtension "kicad_sch")
@@ -304,9 +204,7 @@ do
 		exportSchBom ${globUpdatePath[$idx]} $outDir
 		exportSchSvg ${globUpdatePath[$idx]} $outDir
 		git add ./$outDir
-	fi
-	
-	
+	fi	
 done
 
 for idx in "${!boardFilePaths[@]}"

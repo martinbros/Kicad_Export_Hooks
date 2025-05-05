@@ -57,7 +57,8 @@ identifyParent(){
 	done
 	
 	######################
-	# Put in an exception here if root was not found
+	# Put in an exception here if pairing was not found
+	# Put in break statement
 	######################
 }
 
@@ -86,6 +87,11 @@ identifyPath(){
 			globUpdatePath+=(${globParentPath[$idx]})
 		fi
 	done
+
+	######################
+	# Put in an exception here if pairing was not found
+	# Put in break statement
+	######################
 }
 
 pairSheetToParentPath(){
