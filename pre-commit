@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+source "D:\Users\Ryzen\Projects\Kicad_Export_Hooks\generateDeliverables.sh"
