@@ -771,7 +771,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "adding text"
+	(text "Changing Text"
 		(exclude_from_sim no)
 		(at 125.73 100.33 0)
 		(effects

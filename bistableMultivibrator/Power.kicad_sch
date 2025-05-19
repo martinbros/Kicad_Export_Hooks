@@ -475,7 +475,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Changed text"
+	(text "Changed text again"
 		(exclude_from_sim no)
 		(at 101.6 135.89 0)
 		(effects

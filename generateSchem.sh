@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-source createSchematicArrays.sh
+source "D:\Users\Ryzen\Projects\Kicad_Export_Hooks\createSchematicArrays.sh"
 
 #TODO longterm
 # - Figure out how adding date works
@@ -156,7 +156,7 @@ ruleCheck(){
 	fi
 	
 	if [ "${ext[-1]}" = "kicad_pcb" ]; then
-		kicad-cli pcb drc $filePath --exit-code-violations --severity-error
+		kicad-cli pcb drc $filePath --exit-code-violations --severity-error --schematic-parity
 		status=$?
 		echo
 		if [ $status -eq 5 ]; then

@@ -30,6 +30,8 @@ pairPathToId(){
 
 identifyParent(){
 	local proPath=$1
+	local foundUUID=0
+	local foundParent=0
 
 	# Retrieve array of UUIDs
 	local sheetsUUID=($(grep -P [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} $proPath -o))
@@ -39,27 +41,37 @@ identifyParent(){
 	
 	#declare -p sheetsUUID
 	#declare -p sheetsName
-
+	
 	# Iterate through the sheets found in the project file, identify the parent UUID
 	for keyName in "${!sheetsName[@]}"
 	do
 		if [ ${sheetsName[$keyName]} = "\"Root\"" ]; then  # Identify which element is the parent sheet
 			globParentUUID+=(${sheetsUUID[$keyName]})
-
-			# Iterate through the "globUUID" and find the ID that matches
-			for idx in "${!globUUID[@]}"
-			do
-				if [ ${globUUID[$idx]} = ${sheetsUUID[$keyName]} ]; then  # Identify the found ID matches the large source
-					globParentPath+=(${globPaths[$idx]})
-				fi
-			done
+			foundParent=1
+			break
 		fi
 	done
+
+	if [ $foundParent = 0 ]; then
+		echo "################ Could not find parent in project file: "$proPath
+		exit 0
+	fi
 	
-	######################
-	# Put in an exception here if pairing was not found
-	# Put in break statement
-	######################
+	
+	# Iterate through the "globUUID" and find the ID that matches
+	for idx in "${!globUUID[@]}"
+	do
+		if [ ${globUUID[$idx]} = ${sheetsUUID[$keyName]} ]; then  # Identify the found ID matches the large source
+			globParentPath+=(${globPaths[$idx]})
+			foundUUID=1
+			break
+		fi
+	done
+
+	if [ $foundUUID = 0 ]; then
+		echo "################ Could not pair parent UUID in project file to built UUID array: "$proPath
+		exit 0
+	fi
 }
 
 findParentsAndPairPath(){
@@ -75,6 +87,7 @@ findParentsAndPairPath(){
 
 identifyPath(){
 	local schPath=$1
+	local foundMatch=0
 
 	# Iterate through the parent UUID, identify if UUID is in schematic
 	for idx in "${!globParentUUID[@]}"
@@ -85,13 +98,15 @@ identifyPath(){
 		
 		if [ "${#foundUUID[@]}" != 0 ]; then
 			globUpdatePath+=(${globParentPath[$idx]})
+			foundMatch=1
+			break
 		fi
 	done
 
-	######################
-	# Put in an exception here if pairing was not found
-	# Put in break statement
-	######################
+	if [ $foundMatch = 0 ]; then
+		echo "################ Could not pair sub-sheet to parent: "$schPath
+		exit 0
+	fi
 }
 
 pairSheetToParentPath(){
@@ -121,7 +136,6 @@ echo
 echo All schematic files tracked 
 for idx in "${!globPaths[@]}"
 do
-	#echo ${globPaths[$idx]} : ${globUUID[$idx]} : ${globUpdatePath[$idx]}
 	echo ${globPaths[$idx]} : ${globUUID[$idx]}
 done
 echo
@@ -133,7 +147,7 @@ do
 done
 echo
 
-echo All Sheets to be updated
+echo All sheets to be updated
 for idx in "${!globUpdatePath[@]}"
 do
 	echo ${globUpdatePath[$idx]}
