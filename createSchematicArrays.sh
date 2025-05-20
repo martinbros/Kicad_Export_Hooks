@@ -9,7 +9,13 @@ declare -a globParentUUID=()
 declare -a globUpdatePath=()
 
 trackedFiles=( $(git ls-tree --full-tree --name-only -r HEAD) )  # Retrieves tracked Git files
-diffedFiles=( $(git diff --name-only) )  # Retrieves files that have made changes
+diffedFiles=( $(git diff --name-only HEAD) )  # Retrieves files that have made changes
+
+echo All diffed files
+for idx in "${!diffedFiles[@]}"
+do
+	echo ${diffedFiles[$idx]}
+done
 #declare -p diffedFiles
 
 pairPathToId(){
@@ -20,7 +26,7 @@ pairPathToId(){
 		
 		if [ "${ext[-1]}" = "kicad_sch" ]; then  # If the file is a schematic
 			# Get the first UUID in sheet, add it to array
-			globUUID+=($(grep -P [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} ${trackedFiles[$idx]} -o | head -1))
+			globUUID+=($(grep -E [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} ${trackedFiles[$idx]} -o | head -1))
 			
 			# Add the path to the array
 			globPaths+=(${trackedFiles[$idx]})
@@ -34,7 +40,7 @@ identifyParent(){
 	local foundParent=0
 
 	# Retrieve array of UUIDs
-	local sheetsUUID=($(grep -P [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} $proPath -o))
+	local sheetsUUID=($(grep -E [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} $proPath -o))
 	
 	# Retrieve array of sheet names
 	local sheetsName=($(awk '/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/{getline; print}' $proPath))
@@ -93,7 +99,7 @@ identifyPath(){
 	for idx in "${!globParentUUID[@]}"
 	do
 		# Retrieve array of UUIDs
-		local foundUUID=($(grep -P ${globParentUUID[$idx]} $schPath -o))
+		local foundUUID=($(grep -E ${globParentUUID[$idx]} $schPath -o))
 		#declare -p foundUUID
 		
 		if [ "${#foundUUID[@]}" != 0 ]; then
@@ -115,6 +121,7 @@ pairSheetToParentPath(){
 		IFS='.' read -a ext <<< "${diffedFiles[$idx]}"  # Get file's extension
 		
 		if [ "${ext[-1]}" = "kicad_sch" ]; then  # If the file is a schematic file
+			echo "diffed schematic file: "${diffedFiles[$idx]}
 			identifyPath ${diffedFiles[$idx]}
 		fi
 	done
@@ -123,14 +130,6 @@ pairSheetToParentPath(){
 }
 
 pairPathToId  # Generate paths and UUID pairing
-findParentsAndPairPath  # Identify parents UUID, pair UUID to path
-pairSheetToParentPath  # Pair diff sheet to parent path
-
-
-#declare -p globPaths
-#declare -p globParent
-#declare -p globParentUUID
-
 
 echo
 echo All schematic files tracked 
@@ -139,6 +138,10 @@ do
 	echo ${globPaths[$idx]} : ${globUUID[$idx]}
 done
 echo
+
+
+findParentsAndPairPath  # Identify parents UUID, pair UUID to path
+pairSheetToParentPath  # Pair diff sheet to parent path
 
 echo All parent sheets
 for idx in "${!globParentPath[@]}"
