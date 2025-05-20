@@ -3,8 +3,6 @@ source "D:\Users\Ryzen\Projects\Kicad_Export_Hooks\createSchematicArrays.sh"
 
 #TODO longterm
 # - Figure out how adding date works
-# - Only generate if there is a Change
-#	- Easy for parent schematic, need to figure out how changes in sub-pages can be linked back to parent
 
 output="release" # Directory to put exports
 
