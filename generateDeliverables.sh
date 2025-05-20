@@ -31,6 +31,8 @@ exportSchBom(){
 	kicad-cli sch export bom $schemPath -o $fileName --fields '*'
 	kicad-cli sch export bom $schemPath -o $fileNameOrder --fields '${QUANTITY},MPN,MFG,Reference' --group-by "MPN"
 
+	git add $fileName
+	git add $fileNameOrder
 	echo
 }
 
@@ -47,6 +49,8 @@ exportSchSvg(){
 	fi
 	
 	kicad-cli sch export svg $schemPath -o $outDir
+	
+	git add $outDir
 	echo
 }
 
@@ -63,6 +67,8 @@ exportSchPdf(){
 	fi
 	
 	kicad-cli sch export pdf $schemPath -o $fileName
+	
+	git add $fileName
 	echo
 }
 
@@ -79,6 +85,8 @@ exportBrdSvg(){
 	fi
 	
 	kicad-cli pcb export svg $schemPath -o $outDir -l "B.Cu,F.Cu,B.Silkscreen,F.Silkscreen,Edge.Cuts" --mode-multi --exclude-drawing-sheet --fit-page-to-board --black-and-white
+	
+	git add $outDir
 	echo
 }
 
@@ -96,6 +104,8 @@ exportBrdPdf(){
 	
 	kicad-cli pcb export pdf $schemPath -o $outputDirectory -l "F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,Edge.Cuts" --mode-single --ibt --mode-multipage
 	mv "./$outputDirectory/${file[-2]}.pdf" "./$outputDirectory/${file[-2]}_brd.pdf"  # --mode-multipage saves to directory instead of direct file path, need to rename after export
+	
+	git add "./$outputDirectory/${file[-2]}_brd.pdf"
 	echo
 }
 
@@ -116,6 +126,8 @@ exportBrdGbs(){
 	kicad-cli pcb export drill $schemPath -o $outDir
 	echo
 	kicad-cli pcb export pos $schemPath -o $outDir"/${file[-2]}.pos"
+	
+	git add $outDir
 	echo
 }
 
@@ -203,7 +215,7 @@ do
 		exportSchPdf ${globUpdatePath[$idx]} $outDir
 		exportSchBom ${globUpdatePath[$idx]} $outDir
 		exportSchSvg ${globUpdatePath[$idx]} $outDir
-		git add ./$outDir
+		#git add ./$outDir
 	fi	
 done
 
@@ -216,7 +228,7 @@ do
 		exportBrdPdf ${boardFilePaths[$idx]} $outDir
 		exportBrdSvg ${boardFilePaths[$idx]} $outDir
 		exportBrdGbs ${boardFilePaths[$idx]} $outDir
-		git add ./$outDir
+		#git add ./$outDir
 	fi
 done
 

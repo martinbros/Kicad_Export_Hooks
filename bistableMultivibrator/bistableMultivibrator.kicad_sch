@@ -773,7 +773,7 @@
 	)
 	(text "Changing Text"
 		(exclude_from_sim no)
-		(at 125.73 100.33 0)
+		(at 118.11 93.98 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2012,7 +2012,7 @@
 		)
 	)
 	(sheet
-		(at 111.76 120.65)
+		(at 104.14 114.3)
 		(size 39.37 16.51)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2028,7 +2028,7 @@
 		)
 		(uuid "9482e65e-4088-4e5b-9bc6-c40719fc3979")
 		(property "Sheetname" "Power"
-			(at 111.76 119.9384 0)
+			(at 104.14 113.5884 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2037,7 +2037,7 @@
 			)
 		)
 		(property "Sheetfile" "Power.kicad_sch"
-			(at 111.76 137.7446 0)
+			(at 104.14 131.3946 0)
 			(effects
 				(font
 					(size 1.27 1.27)
