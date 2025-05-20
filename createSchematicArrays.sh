@@ -11,13 +11,6 @@ declare -a globUpdatePath=()
 trackedFiles=( $(git ls-tree --full-tree --name-only -r HEAD) )  # Retrieves tracked Git files
 diffedFiles=( $(git diff --name-only HEAD) )  # Retrieves files that have made changes
 
-echo All diffed files
-for idx in "${!diffedFiles[@]}"
-do
-	echo ${diffedFiles[$idx]}
-done
-#declare -p diffedFiles
-
 pairPathToId(){
 
 	for idx in "${!trackedFiles[@]}"
@@ -121,7 +114,6 @@ pairSheetToParentPath(){
 		IFS='.' read -a ext <<< "${diffedFiles[$idx]}"  # Get file's extension
 		
 		if [ "${ext[-1]}" = "kicad_sch" ]; then  # If the file is a schematic file
-			echo "diffed schematic file: "${diffedFiles[$idx]}
 			identifyPath ${diffedFiles[$idx]}
 		fi
 	done
