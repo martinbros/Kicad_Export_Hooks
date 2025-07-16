@@ -136,7 +136,7 @@ whichFiles(){
 	#declare -p fileSource
 }
 
-pairPathToId  # Generate paths and UUID pairing
+pairPathToId  # From "trackedFiles", fill arrays "globUUID" and "globPaths" with pairs
 
 echo
 echo All schematic files tracked 
@@ -147,9 +147,9 @@ done
 echo
 
 
-findParentsAndPairPath  # Identify parents UUID, pair UUID to path
-whichFiles  # Identify if sourcing from diffed files or tracked files if release trajectory for branch is found
-pairSheetToParentPath  # Pair diff sheet to parent path
+findParentsAndPairPath  # From "trackedFiles", find kicad_pro files, pass to function identifyParent, fill "globUUID" with UUID of parent sheets
+whichFiles  # If export directory exists source from diffed files, else source from tracked files
+pairSheetToParentPath  # Given the source of files, find UUID of a parent and fill "globUpdatePath" with paths of schematic files export deliverables
 
 echo All parent sheets
 for idx in "${!globParentPath[@]}"
