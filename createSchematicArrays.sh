@@ -8,6 +8,8 @@ declare -a globParentUUID=()
 
 declare -a globUpdatePath=()
 
+declare -a fileSource=()
+
 trackedFiles=( $(git ls-tree --full-tree --name-only -r HEAD) )  # Retrieves tracked Git files
 diffedFiles=( $(git diff --name-only HEAD) )  # Retrieves files that have made changes
 
@@ -109,16 +111,27 @@ identifyPath(){
 }
 
 pairSheetToParentPath(){
-	for idx in "${!diffedFiles[@]}" # <Change to "git changed files" instead of all tracked
+	for idx in "${!fileSource[@]}" # <Change to "git changed files" instead of all tracked
 	do
-		IFS='.' read -a ext <<< "${diffedFiles[$idx]}"  # Get file's extension
+		IFS='.' read -a ext <<< "${fileSource[$idx]}"  # Get file's extension
 		
 		if [ "${ext[-1]}" = "kicad_sch" ]; then  # If the file is a schematic file
-			identifyPath ${diffedFiles[$idx]}
+			identifyPath ${fileSource[$idx]}
 		fi
 	done
 
 	IFS=" " read -r -a globUpdatePath <<< "$(tr ' ' '\n' <<< "${globUpdatePath[@]}" | sort -u | tr '\n' ' ')"  # Remove duplicate entries
+}
+
+whichFiles(){
+	local branch="$(git rev-parse --abbrev-ref HEAD)" # Get the Git branch
+	local outDir="${output}_${branch}" # Combine argument folder and git branch
+
+	if [ -d "$outDir" ]; then
+		fileSource=diffedFiles
+	else
+		fileSource=trackedFiles
+	fi
 }
 
 pairPathToId  # Generate paths and UUID pairing
