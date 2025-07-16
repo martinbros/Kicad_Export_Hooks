@@ -128,10 +128,13 @@ whichFiles(){
 	local outDir="${output}_${branch}" # Combine argument folder and git branch
 
 	if [ -d "$outDir" ]; then
+		echo Directory Does Exist
 		fileSource=$diffedFiles
 	else
+		echo Directory Does Not Exist
 		fileSource=$trackedFiles
 	fi
+	declare -p fileSource
 }
 
 pairPathToId  # Generate paths and UUID pairing
