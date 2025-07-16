@@ -129,12 +129,12 @@ whichFiles(){
 
 	if [ -d "$outDir" ]; then
 		echo Directory Does Exist
-		fileSource=$diffedFiles
+		fileSource=("${diffedFiles[@]}")
 	else
 		echo Directory Does Not Exist
-		fileSource=$trackedFiles
+		fileSource=("${trackedFiles[@]}")
 	fi
-	declare -p fileSource
+	#declare -p fileSource
 }
 
 pairPathToId  # Generate paths and UUID pairing
@@ -149,6 +149,7 @@ echo
 
 
 findParentsAndPairPath  # Identify parents UUID, pair UUID to path
+whichFiles  # Identify if sourcing from diffed files or tracked files if release trajectory for branch is found
 pairSheetToParentPath  # Pair diff sheet to parent path
 
 echo All parent sheets

@@ -132,16 +132,16 @@ exportBrdGbs(){
 findExtension(){
 	local extension=$1
 	
-	for key in "${!diffedFiles[@]}"
+	for key in "${!fileSource[@]}"
 	do 
-		IFS='.' read -a ext <<< "${diffedFiles[$key]}"
-		IFS='/' read -a directories <<< "${diffedFiles[$key]}"
+		IFS='.' read -a ext <<< "${fileSource[$key]}"
+		IFS='/' read -a directories <<< "${fileSource[$key]}"
 		IFS='.' read -a file <<< "${directories[-1]}"
 		
 		if [ "${ext[-1]}" = $extension ]; then  # Check if the file name has the "kicad_sch" extension
 			if [ "${#directories[@]}" -gt 1 ]; then  # Check if file is in a sub-directory
 				if [ "${directories[-2]}" = "${file[-2]}" ]; then  # Check if sub-directory name matches file name
-					echo "${diffedFiles[$key]}"
+					echo "${fileSource[$key]}"
 				fi
 			fi
 		fi
