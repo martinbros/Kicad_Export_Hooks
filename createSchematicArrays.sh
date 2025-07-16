@@ -126,9 +126,11 @@ pairSheetToParentPath(){
 whichFiles(){
 	if [ -d "$outDir" ]; then
 		echo Directory Does Exist
+		echo
 		fileSource=("${diffedFiles[@]}")
 	else
 		echo Directory Does Not Exist
+		echo
 		fileSource=("${trackedFiles[@]}")
 	fi
 	#declare -p fileSource

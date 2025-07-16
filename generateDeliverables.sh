@@ -42,16 +42,16 @@ exportSchSvg(){
 	local outputDirectory=$2
 	IFS='/' read -a directories <<< $1
 	IFS='.' read -a file <<< "${directories[-1]}"
-	local outDir="./$outputDirectory/${file[-2]}_svgSch"
+	local exportDir="./$outputDirectory/${file[-2]}_svgSch"
 	
-	if [ -d "$outDir" ]; then
-		echo "Deleting Folder: "$outDir
-		rm -rf $outDir
+	if [ -d "$exportDir" ]; then
+		echo "Deleting Folder: "$exportDir
+		rm -rf $exportDir
 	fi
 	
-	kicad-cli sch export svg $schemPath -o $outDir
+	kicad-cli sch export svg $schemPath -o $exportDir
 	
-	git add $outDir
+	git add $exportDir
 	echo
 }
 
@@ -78,16 +78,16 @@ exportBrdSvg(){
 	local outputDirectory=$2
 	IFS='/' read -a directories <<< $1
 	IFS='.' read -a file <<< "${directories[-1]}"
-	local outDir="./$outputDirectory/${file[-2]}_svgBrd"
+	local exportDir="./$outputDirectory/${file[-2]}_svgBrd"
 	
-	if [ -d "$outDir" ]; then
-		echo "Deleting Folder: "$outDir
-		rm -rf $outDir
+	if [ -d "$exportDir" ]; then
+		echo "Deleting Folder: "$exportDir
+		rm -rf $exportDir
 	fi
 	
-	kicad-cli pcb export svg $schemPath -o $outDir -l "B.Cu,F.Cu,B.Silkscreen,F.Silkscreen,Edge.Cuts" --mode-multi --exclude-drawing-sheet --fit-page-to-board --black-and-white
+	kicad-cli pcb export svg $schemPath -o $exportDir -l "B.Cu,F.Cu,B.Silkscreen,F.Silkscreen,Edge.Cuts" --mode-multi --exclude-drawing-sheet --fit-page-to-board --black-and-white
 	
-	git add $outDir
+	git add $exportDir
 	echo
 }
 
@@ -115,20 +115,20 @@ exportBrdGbs(){
 	local outputDirectory=$2
 	IFS='/' read -a directories <<< $1
 	IFS='.' read -a file <<< "${directories[-1]}"
-	local outDir="./$outputDirectory/${file[-2]}_gbs"
+	local exportDir="./$outputDirectory/${file[-2]}_gbs"
 	
-	if [ -d "$outDir" ]; then
-		echo "Deleting Folder: "$outDir
-		rm -rf $outDir
+	if [ -d "$exportDir" ]; then
+		echo "Deleting Folder: "$exportDir
+		rm -rf $exportDir
 	fi
 	
-	kicad-cli pcb export gerbers $schemPath -o $outDir --board-plot-params
+	kicad-cli pcb export gerbers $schemPath -o $exportDir --board-plot-params
 	echo
-	kicad-cli pcb export drill $schemPath -o $outDir
+	kicad-cli pcb export drill $schemPath -o $exportDir
 	echo
-	kicad-cli pcb export pos $schemPath -o $outDir"/${file[-2]}.pos"
+	kicad-cli pcb export pos $schemPath -o $exportDir"/${file[-2]}.pos"
 	
-	git add $outDir
+	git add $exportDir
 	echo
 }
 
