@@ -128,9 +128,9 @@ whichFiles(){
 	local outDir="${output}_${branch}" # Combine argument folder and git branch
 
 	if [ -d "$outDir" ]; then
-		fileSource=diffedFiles
+		fileSource=$diffedFiles
 	else
-		fileSource=trackedFiles
+		fileSource=$trackedFiles
 	fi
 }
 
