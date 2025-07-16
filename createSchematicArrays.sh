@@ -124,9 +124,6 @@ pairSheetToParentPath(){
 }
 
 whichFiles(){
-	local branch="$(git rev-parse --abbrev-ref HEAD)" # Get the Git branch
-	local outDir="${output}_${branch}" # Combine argument folder and git branch
-
 	if [ -d "$outDir" ]; then
 		echo Directory Does Exist
 		fileSource=("${diffedFiles[@]}")

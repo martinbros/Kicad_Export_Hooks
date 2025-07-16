@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
+
+declare -r output="release" # Directory to put exports
+declare -r branch="$(git rev-parse --abbrev-ref HEAD)" # Get the Git branch
+declare -r outDir="${output}_${branch}" # Combine argument folder and git branch
+
 source "D:\Users\Ryzen\Projects\Kicad_Export_Hooks\createSchematicArrays.sh"
 
 #TODO longterm
 # - Figure out how adding date works
-
-output="release" # Directory to put exports
 
 exportSchBom(){
 	local schemPath=$1
@@ -200,9 +203,6 @@ if [ "${#globUpdatePath[@]}" = 0 ]; then
 		exit 0
 	fi
 fi
-
-branch="$(git rev-parse --abbrev-ref HEAD)" # Get the Git branch
-outDir="${output}_${branch}" # Combine argument folder and git branch
 
 for idx in "${!globUpdatePath[@]}"
 do
