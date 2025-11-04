@@ -897,7 +897,8 @@
 			)
 			(justify left top)
 		)
-	)	(text "test text"
+	)
+	(text "test text"
 		(exclude_from_sim no)
 		(at 171.45 71.12 0)
 		(effects
