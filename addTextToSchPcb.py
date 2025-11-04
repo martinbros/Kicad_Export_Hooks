@@ -8,6 +8,15 @@ sch_string = "\t(text \"%s\"\n\t\t(exclude_from_sim no)\n\t\t(at %s 0)\n\t\t(eff
 sch_stringList = sch_string.splitlines(True)
 sch_numLines = len(sch_string.splitlines())
 
+################################
+#
+# Resources for expansion
+#
+# https://github.com/psychogenic/kicad-skip/tree/main
+# https://github.com/jd-boyd/sexpdata/tree/main
+#
+################################
+
 
 def loadBoard(boardPath):
 	brd = pcbnew.LoadBoard(boardPath)
