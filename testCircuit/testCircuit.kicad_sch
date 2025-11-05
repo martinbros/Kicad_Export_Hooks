@@ -897,18 +897,6 @@
 		)
 		(uuid "38d5199d-044d-47ad-acbd-e4fc61e27f6f")
 	)
-	(text "Failed ERC"
-		(exclude_from_sim yes)
-		(at 25.4 100.33 0)
-		(effects
-			(font
-				(size 10 10)
-				(color 0 255 0 1)
-			)
-			(justify left top)
-		)
-		(uuid "6b49526a-1a9e-4970-b1c3-3cf6b64ccb1c")
-	)
 	(junction
 		(at 129.54 71.12)
 		(diameter 0)
