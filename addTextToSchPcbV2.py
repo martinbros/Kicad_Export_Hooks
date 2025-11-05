@@ -1,9 +1,41 @@
-sch_text = "Failed ERC"
-sch_coord = "20.00 20.00"
-sch_size = "10.0"
-sch_string = "(text \"%s\"\n\t(exclude_from_sim no)\n\t(at %s 0)\n\t(effects\n\t\t(font\n\t\t\t(size %s %s)\n\t\t\t(color 255 0 0 1)\n\t\t)\n\t\t(justify left top)\n\t)\n)\n" % (sch_text, sch_coord, sch_size, sch_size)
+def findBrdCenter(brdList, brd_text):
 
-brd_text = "Failed DRC"
+	xCords = []
+	yCords = []
+
+	for idx, section in enumerate(brdList[1]):
+		if isinstance(section, str) and section.startswith("(footprint"):
+
+			for entry in brdList[1][idx + 1]:
+				if isinstance(entry, str) and entry.startswith("(at "):
+
+					entry = entry.replace("(", "").replace(")", "")
+					xCords.append(float(entry.split()[1]))
+					yCords.append(float(entry.split()[2]))
+
+	centerX = (max(xCords) - min(xCords)) / 2.0 + min(xCords)
+	centerY = (max(yCords) - min(yCords)) / 2.0 + min(yCords)
+	length = min([(max(xCords) - min(xCords)), (max(yCords) - min(yCords))])
+
+	coordinate = "%s %s" % (round(centerX, 2), round(centerY, 2))
+
+	return coordinate, str(round(length / len(brd_text), 2))
+
+
+def createTextString(objList):
+
+	if objList[0] == "(kicad_sch":
+		sch_text = "Failed ERC"
+		sch_coord = "20.00 20.00"
+		sch_size = "10.0"
+		text_string = "(text \"%s\"\n\t(exclude_from_sim no)\n\t(at %s 0)\n\t(effects\n\t\t(font\n\t\t\t(size %s %s)\n\t\t\t(color 255 0 0 1)\n\t\t)\n\t\t(justify left top)\n\t)\n)\n" % (sch_text, sch_coord, sch_size, sch_size)
+
+	if objList[0] == "(kicad_pcb":
+		brd_text = "Failed DRC"
+		brd_coord, brd_size = findBrdCenter(objList, brd_text)
+		text_string = "(gr_text \"%s\"\n\t(at %s 45)\n\t(layer \"F.SilkS\")\n\t(effects\n\t\t(font\n\t\t\t(size %s %s)\n\t\t\t(thickness 0.5)\n\t\t\t(bold yes)\n\t\t)\n\t)\n)\n" % (brd_text, brd_coord, brd_size, brd_size)
+
+	return text_string
 
 
 # https://www.geeksforgeeks.org/python/how-to-iterate-through-a-nested-list-in-python/
@@ -78,15 +110,17 @@ def schAdd(schList, searchString):
 	return schList
 
 
-def addRemoveText(schPath, error, searchString):
+def addRemoveText(objPath, error):
 
 	foundErrorText = False
-	index, errorList = read_tabbed_string(searchString)
+	#index, errorList = read_tabbed_string(searchString)
 
-	with open(schPath, 'r') as file:
-		index, schList = read_tabbed_string(file.read())
+	with open(objPath, 'r') as file:
+		index, objList = read_tabbed_string(file.read())
+		searchString = createTextString(objList)
+		index, errorList = read_tabbed_string(searchString)
 
-		for section in schList[1]:
+		for section in objList[1]:
 			if section == errorList[0]:
 				foundErrorText = True
 				break
@@ -95,19 +129,19 @@ def addRemoveText(schPath, error, searchString):
 			return
 
 		elif error == 1 and not foundErrorText:
-			schList = schAdd(schList, searchString)
-			schString = write_nested_list(schList)
+			objList = schAdd(objList, searchString)
+			schString = write_nested_list(objList)
 
-			with open(schPath, 'w') as f:
+			with open(objPath, 'w') as f:
 				f.write(f"{schString}")
 
 			return
 
 		elif error == 0 and foundErrorText:
-			schList = schRemove(schList, searchString)
-			schString = write_nested_list(schList)
+			objList = schRemove(objList, searchString)
+			schString = write_nested_list(objList)
 
-			with open(schPath, 'w') as f:
+			with open(objPath, 'w') as f:
 				f.write(f"{schString}")
 
 			return
@@ -119,29 +153,6 @@ def addRemoveText(schPath, error, searchString):
 			print("=====================================Something really weird is afoot")
 			return
 
-
-def findBrdCenter(brdList):
-
-	xCords = []
-	yCords = []
-
-	for idx, section in enumerate(brdList[1]):
-		if isinstance(section, str) and section.startswith("(footprint"):
-
-			for entry in brdList[1][idx + 1]:
-				if isinstance(entry, str) and entry.startswith("(at "):
-
-					entry = entry.replace("(", "").replace(")", "")
-					xCords.append(float(entry.split()[1]))
-					yCords.append(float(entry.split()[2]))
-
-	centerX = (max(xCords) - min(xCords)) / 2.0 + min(xCords)
-	centerY = (max(yCords) - min(yCords)) / 2.0 + min(yCords)
-	length = min([(max(xCords) - min(xCords)), (max(yCords) - min(yCords))])
-
-	coordinate = "%s %s" % (round(centerX, 2), round(centerY, 2))
-
-	return coordinate, str(length / len(brd_text))
 
 schPath = "D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\testCircuit\\testCircuit.kicad_sch"
 brdPath = "D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\testCircuit\\testCircuit.kicad_pcb"
@@ -155,16 +166,5 @@ schPaths = [
 "D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\testCircuit\\testCircuit.kicad_sch",
 ]
 
-addRemoveText(schPath, 1, sch_string)
-
-with open(brdPath, 'r') as file:
-	index, brdList = read_tabbed_string(file.read())
-"""
-for section in brdList[1]:
-	print(section)
-	print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
-"""
-brd_coord, brd_size = findBrdCenter(brdList)
-brd_string = "(gr_text \"%s\"\n\t(at %s 45)\n\t(layer \"F.SilkS\")\n\t(effects\n\t\t(font\n\t\t\t(size %s %s)\n\t\t\t(thickness 0.5)\n\t\t\t(bold yes)\n\t\t)\n\t)\n)\n" % (brd_text, brd_coord, brd_size, brd_size)
-
-addRemoveText(brdPath, 1, brd_string)
+addRemoveText(schPath, 0)
+addRemoveText(brdPath, 0)

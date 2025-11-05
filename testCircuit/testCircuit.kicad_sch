@@ -2043,15 +2043,4 @@
 		)
 	)
 	(embedded_fonts no)
-	(text "Failed ERC"
-		(exclude_from_sim no)
-		(at 20.00 20.00 0)
-		(effects
-			(font
-				(size 10.0 10.0)
-				(color 255 0 0 1)
-			)
-			(justify left top)
-		)
-	)
 )
