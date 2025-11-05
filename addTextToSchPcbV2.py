@@ -166,5 +166,5 @@ schPaths = [
 "D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\testCircuit\\testCircuit.kicad_sch",
 ]
 
-addRemoveText(schPath, 0)
-addRemoveText(brdPath, 0)
+addRemoveText(schPath, 1)
+addRemoveText(brdPath, 1)
