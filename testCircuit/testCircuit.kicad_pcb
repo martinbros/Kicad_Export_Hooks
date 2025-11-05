@@ -5996,4 +5996,15 @@
 		)
 	)
 	(embedded_fonts no)
+	(gr_text "Failed DRC"
+		(at 168.15 90.3 45)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 3.352800000000002 3.352800000000002)
+				(thickness 0.5)
+				(bold yes)
+			)
+		)
+	)
 )

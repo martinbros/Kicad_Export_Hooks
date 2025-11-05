@@ -49,9 +49,9 @@ def read_tabbed_string(data, currentTab=0, index=0):
 	return index, currentList
 
 
-def schRemove(schList):
+def schRemove(schList, searchString):
 
-	index, errorList = read_tabbed_string(sch_string)
+	index, errorList = read_tabbed_string(searchString)
 	errorLength = len(errorList) - 1
 
 	for idx, section in enumerate(schList[1]):
@@ -67,9 +67,9 @@ def schRemove(schList):
 	return
 
 
-def schAdd(schList):
+def schAdd(schList, searchString):
 
-	index, errorList = read_tabbed_string(sch_string)
+	index, errorList = read_tabbed_string(searchString)
 
 	for line in errorList:
 		schList[1].append(line)
@@ -78,10 +78,10 @@ def schAdd(schList):
 	return schList
 
 
-def schematicAddRemoveText(schPath, error):
+def addRemoveText(schPath, error, searchString):
 
 	foundErrorText = False
-	index, errorList = read_tabbed_string(sch_string)
+	index, errorList = read_tabbed_string(searchString)
 
 	with open(schPath, 'r') as file:
 		index, schList = read_tabbed_string(file.read())
@@ -95,7 +95,7 @@ def schematicAddRemoveText(schPath, error):
 			return
 
 		elif error == 1 and not foundErrorText:
-			schList = schAdd(schList)
+			schList = schAdd(schList, searchString)
 			schString = write_nested_list(schList)
 
 			with open(schPath, 'w') as f:
@@ -104,7 +104,7 @@ def schematicAddRemoveText(schPath, error):
 			return
 
 		elif error == 0 and foundErrorText:
-			schList = schRemove(schList)
+			schList = schRemove(schList, searchString)
 			schString = write_nested_list(schList)
 
 			with open(schPath, 'w') as f:
@@ -137,9 +137,11 @@ def findBrdCenter(brdList):
 
 	centerX = (max(xCords) - min(xCords)) / 2.0 + min(xCords)
 	centerY = (max(yCords) - min(yCords)) / 2.0 + min(yCords)
+	length = min([(max(xCords) - min(xCords)), (max(yCords) - min(yCords))])
+
 	coordinate = "%s %s" % (round(centerX, 2), round(centerY, 2))
 
-	return coordinate
+	return coordinate, str(length / len(brd_text))
 
 schPath = "D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\testCircuit\\testCircuit.kicad_sch"
 brdPath = "D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\testCircuit\\testCircuit.kicad_pcb"
@@ -153,7 +155,7 @@ schPaths = [
 "D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\testCircuit\\testCircuit.kicad_sch",
 ]
 
-schematicAddRemoveText(schPath, 0)
+addRemoveText(schPath, 1, sch_string)
 
 with open(brdPath, 'r') as file:
 	index, brdList = read_tabbed_string(file.read())
@@ -162,6 +164,7 @@ for section in brdList[1]:
 	print(section)
 	print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
 """
-brd_coord = findBrdCenter(brdList)
-brd_size = "2.0"
-brd_string = "(gr_text \"%s\"\n\t(at %s 45)\n\t(layer 'F.SilkS')\n\t(effects\n\t\t(font\n\t\t\t(size %s %s)\n\t\t\t(thickness 0.5)\n\t\t\t(bold yes)\n\t\t)\n\t)\n)\n" % (brd_text, brd_coord, brd_size, brd_size)
+brd_coord, brd_size = findBrdCenter(brdList)
+brd_string = "(gr_text \"%s\"\n\t(at %s 45)\n\t(layer \"F.SilkS\")\n\t(effects\n\t\t(font\n\t\t\t(size %s %s)\n\t\t\t(thickness 0.5)\n\t\t\t(bold yes)\n\t\t)\n\t)\n)\n" % (brd_text, brd_coord, brd_size, brd_size)
+
+addRemoveText(brdPath, 1, brd_string)
