@@ -154,6 +154,28 @@ def addRemoveText(objPath, error):
 			return
 
 
+def checkImportExportFunctions(filePath):
+
+	fileObj = open(filePath, "r")
+	fileString = fileObj.read()
+
+	index, fileList = read_tabbed_string(fileString)
+	fileStringNew = write_nested_list(fileList)
+
+	if fileString == fileStringNew:
+		print("String match")
+	else:
+		print("no match")
+
+	fileObj.close()
+
+
+def verifyChange(oldString, newString):
+
+	oldList = oldString.splitline()
+	newList = newString.splitlines()
+
+
 schPath = "D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\testCircuit\\testCircuit.kicad_sch"
 brdPath = "D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\testCircuit\\testCircuit.kicad_pcb"
 
@@ -168,3 +190,5 @@ schPaths = [
 
 addRemoveText(schPath, 1)
 addRemoveText(brdPath, 1)
+
+checkImportExportFunctions(brdPath)
