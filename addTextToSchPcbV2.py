@@ -194,23 +194,28 @@ def verifyChange(oldString, newString):
 	newList = newString.splitlines()
 
 
-schPath = "testCircuit\\testCircuit.kicad_sch"
-brdPath = "testCircuit\\testCircuit.kicad_pcb"
+def ruleCheck(filePath):
+	
+	if filePath.split(".")[-1] == "kicad_sch":
+		status = os.system("kicad-cli sch erc %s --exit-code-violations --severity-error" % filePath)
+		print("Status is this: %s" % status)
+		if status == 5:
+			print("################ ERC has errors. Please correct: %s" % filePath)
+			print("\n")
+			return 1
+		return 0
+	
+	if filePath.split(".")[-1] == "kicad_pcb":
+		status = os.system("kicad-cli pcb drc %s --exit-code-violations --severity-error --schematic-parity" % filePath)
+		print("Status is this: %s" % status)
+		if status == 5:
+			print("################ DRC has errors. Please correct: %s" % filePath)
+			print("\n")
+			return 1
+		return 0
 
-schPaths = [
-"bistableMultivibrator\\bistableMultivibrator.kicad_sch",
-"bistableMultivibrator\\flashingLed.kicad_sch",
-"bistableMultivibrator\\Power.kicad_sch",
-"testCircuit\\flashingLED.kicad_sch",
-"testCircuit\\mechanical.kicad_sch",
-"testCircuit\\testCircuit.kicad_sch",
-]
-
-#addRemoveText(schPath, 1)
-#addRemoveText(brdPath, 1)
-
-#checkImportExportFunctions(brdPath)
 
 for path in sys.argv[1:]:
 	print(path)
-	addRemoveText(path, 0)
+	
+	addRemoveText(path, ruleCheck(path))
