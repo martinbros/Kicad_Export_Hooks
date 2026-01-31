@@ -4,7 +4,7 @@ declare -r output="release" # Directory to put exports
 declare -r branch="$(git rev-parse --abbrev-ref HEAD)" # Get the Git branch
 declare -r outDir="${output}_${branch}" # Combine argument folder and git branch
 
-source "D:\Users\Ryzen\Projects\Kicad_Export_Hooks\createSchematicArrays.sh"
+source "createSchematicArrays.sh"
 
 #TODO longterm
 # - Figure out how adding date works

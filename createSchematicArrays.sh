@@ -1,10 +1,10 @@
 #!/bin/bash
 #https://stackoverflow.com/questions/16860877/remove-an-element-from-a-bash-array
-declare -a globPaths=()
-declare -a globUUID=()
+declare -a globPaths=()  # Array of .kicad_sch file paths
+declare -a globUUID=()  # Array of .kicad_sch UUID
 
-declare -a globParentPath=()
-declare -a globParentUUID=()
+declare -a globParentPath=()  # Array of .kicad_sch file paths identified as parent sheets
+declare -a globParentUUID=()  # Array of .kicad_sch UUID identified as parent sheets
 
 declare -a globUpdatePath=()
 
@@ -111,7 +111,7 @@ identifyPath(){
 }
 
 pairSheetToParentPath(){
-	for idx in "${!fileSource[@]}" # <Change to "git changed files" instead of all tracked
+	for idx in "${!fileSource[@]}"
 	do
 		IFS='.' read -a ext <<< "${fileSource[$idx]}"  # Get file's extension
 		
@@ -124,7 +124,7 @@ pairSheetToParentPath(){
 }
 
 whichFiles(){
-	if [ -d "$outDir" ]; then
+	if [ -d "$outDir" ]; then  # If the output directory exists as defined in "generateDeliverables.sh"
 		echo Directory Does Exist
 		echo
 		fileSource=("${diffedFiles[@]}")
@@ -148,8 +148,8 @@ echo
 
 
 findParentsAndPairPath  # From "trackedFiles", find kicad_pro files, pass to function identifyParent, fill "globUUID" with UUID of parent sheets
-whichFiles  # If export directory exists source from diffed files, else source from tracked files
-pairSheetToParentPath  # Given the source of files, find UUID of a parent and fill "globUpdatePath" with paths of schematic files export deliverables
+whichFiles  # If export directory exists, source from diffed files, else source from tracked files
+pairSheetToParentPath  # Given the source of files, find UUID of a parent and fill "globUpdatePath" with paths of schematic files to be used to generate deliverables
 
 echo All parent sheets
 for idx in "${!globParentPath[@]}"
