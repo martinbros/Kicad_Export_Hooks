@@ -1,3 +1,5 @@
+import os
+
 def findBrdCenter(brdList, brd_text):
 
 	xCords = []
@@ -113,6 +115,7 @@ def schAdd(schList, searchString):
 def addRemoveText(objPath, error):
 
 	foundErrorText = False
+	preCommit = True
 	#index, errorList = read_tabbed_string(searchString)
 
 	with open(objPath, 'r') as file:
@@ -129,6 +132,11 @@ def addRemoveText(objPath, error):
 			return
 
 		elif error == 1 and not foundErrorText:
+
+			if preCommit:
+				print("Commiting before editing file")
+				os.system("git commit -a -m 'Automated'")
+
 			objList = schAdd(objList, searchString)
 			schString = write_nested_list(objList)
 
@@ -138,6 +146,11 @@ def addRemoveText(objPath, error):
 			return
 
 		elif error == 0 and foundErrorText:
+
+			if preCommit:
+				print("Commiting before editing file")
+				os.system("git commit -a -m 'Automated'")
+
 			objList = schRemove(objList, searchString)
 			schString = write_nested_list(objList)
 
@@ -176,16 +189,16 @@ def verifyChange(oldString, newString):
 	newList = newString.splitlines()
 
 
-schPath = "D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\testCircuit\\testCircuit.kicad_sch"
-brdPath = "D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\testCircuit\\testCircuit.kicad_pcb"
+schPath = "testCircuit\\testCircuit.kicad_sch"
+brdPath = "testCircuit\\testCircuit.kicad_pcb"
 
 schPaths = [
-"D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\bistableMultivibrator\\bistableMultivibrator.kicad_sch",
-"D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\bistableMultivibrator\\flashingLed.kicad_sch",
-"D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\bistableMultivibrator\\Power.kicad_sch",
-"D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\testCircuit\\flashingLED.kicad_sch",
-"D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\testCircuit\\mechanical.kicad_sch",
-"D:\\Users\\Ryzen\\Projects\\Kicad_Export_Hooks\\testCircuit\\testCircuit.kicad_sch",
+"bistableMultivibrator\\bistableMultivibrator.kicad_sch",
+"bistableMultivibrator\\flashingLed.kicad_sch",
+"bistableMultivibrator\\Power.kicad_sch",
+"testCircuit\\flashingLED.kicad_sch",
+"testCircuit\\mechanical.kicad_sch",
+"testCircuit\\testCircuit.kicad_sch",
 ]
 
 addRemoveText(schPath, 1)

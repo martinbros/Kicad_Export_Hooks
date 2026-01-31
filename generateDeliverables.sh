@@ -4,7 +4,7 @@ declare -r output="release" # Directory to put exports
 declare -r branch="$(git rev-parse --abbrev-ref HEAD)" # Get the Git branch
 declare -r outDir="${output}_${branch}" # Combine argument folder and git branch
 
-source "D:\Users\Ryzen\Projects\Kicad_Export_Hooks\createSchematicArrays.sh"
+source "createSchematicArrays.sh"
 
 #TODO longterm
 # - Figure out how adding date works
@@ -132,6 +132,27 @@ exportBrdGbs(){
 	echo
 }
 
+exportEverything(){
+
+	for idx in "${!globUpdatePath[@]}"
+	do
+		# Generate Deliverables
+		exportSchPdf ${globUpdatePath[$idx]} $outDir
+		exportSchBom ${globUpdatePath[$idx]} $outDir
+		exportSchSvg ${globUpdatePath[$idx]} $outDir
+		#git add ./$outDir
+	done
+
+	for idx in "${!globBoardFilePaths[@]}"
+	do
+		#Generate Deliverables
+		exportBrdPdf ${globBoardFilePaths[$idx]} $outDir
+		exportBrdSvg ${globBoardFilePaths[$idx]} $outDir
+		exportBrdGbs ${globBoardFilePaths[$idx]} $outDir
+		#git add ./$outDir
+	done	
+}
+
 findExtension(){
 	local extension=$1
 	
@@ -181,53 +202,19 @@ ruleCheck(){
 	fi
 }
 
-#Find source files, it must match its parent folder's name
-#pairPathToId  # Generate paths and UUID pairing
-#findParentsAndPairPath  # Identify parents UUID, pair UUID to path
-#pairSheetToParentPath  # Pair diff sheet to parent path
-#declare -p globUpdatePath
-
-#schemFilePaths=$(findExtension "kicad_sch")
-#IFS=$'\n' schemFilePaths=($schemFilePaths)
-
-boardFilePaths=$(findExtension "kicad_pcb")
-IFS=$'\n' boardFilePaths=($boardFilePaths)
+declare -a globBoardFilePaths=()
+globBoardFilePaths=$(findExtension "kicad_pcb")
+IFS=$'\n' globBoardFilePaths=($globBoardFilePaths)
 
 #declare -p schemFilePaths
-#declare -p boardFilePaths
+#declare -p globBoardFilePaths
 
 if [ "${#globUpdatePath[@]}" = 0 ]; then
-	if [ "${#boardFilePaths[@]}" = 0 ]; then
+	if [ "${#globBoardFilePaths[@]}" = 0 ]; then
 		echo "################Could not find source files. Please correct"
 		echo
 		exit 0
 	fi
 fi
 
-for idx in "${!globUpdatePath[@]}"
-do
-	# Check if schematic passes Rule Check
-	ruleCheck ${globUpdatePath[$idx]}
-	if [ $? -eq 0 ]; then
-		# Generate Deliverables
-		exportSchPdf ${globUpdatePath[$idx]} $outDir
-		exportSchBom ${globUpdatePath[$idx]} $outDir
-		exportSchSvg ${globUpdatePath[$idx]} $outDir
-		#git add ./$outDir
-	fi	
-done
-
-for idx in "${!boardFilePaths[@]}"
-do
-	# Check if the board passes Rule Check
-	ruleCheck ${boardFilePaths[$idx]}
-	if [ $? -eq 0 ]; then
-		#Generate Deliverables
-		exportBrdPdf ${boardFilePaths[$idx]} $outDir
-		exportBrdSvg ${boardFilePaths[$idx]} $outDir
-		exportBrdGbs ${boardFilePaths[$idx]} $outDir
-		#git add ./$outDir
-	fi
-done
-
-
+exportEverything
