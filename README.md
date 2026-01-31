@@ -27,3 +27,11 @@ To automatically generate files for manufacturing, viewing, and conducting visua
 
 ## Limitations
 - to identify the "parent schematic" of a dependent sheet, a component needs to be placed within the dependent sheet. Otherwise a parent will not be identified via UUID.
+
+## Additional Resources
+
+https://en.wikipedia.org/wiki/S-expression
+
+https://stackoverflow.com/questions/31232843/jq-or-xsltproc-alternative-for-s-expressions
+
+https://github.com/mjsottile/sfsexp
