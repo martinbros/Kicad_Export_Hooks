@@ -1,4 +1,5 @@
 import os
+import sys
 
 gitCheck = True
 
@@ -205,7 +206,11 @@ schPaths = [
 "testCircuit\\testCircuit.kicad_sch",
 ]
 
-addRemoveText(schPath, 1)
-addRemoveText(brdPath, 1)
+#addRemoveText(schPath, 1)
+#addRemoveText(brdPath, 1)
 
-checkImportExportFunctions(brdPath)
+#checkImportExportFunctions(brdPath)
+
+for path in sys.argv[1:]:
+	print(path)
+	addRemoveText(path, 0)
