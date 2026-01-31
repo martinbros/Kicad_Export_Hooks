@@ -201,7 +201,7 @@ schPaths = [
 "testCircuit\\testCircuit.kicad_sch",
 ]
 
-addRemoveText(schPath, 1)
-addRemoveText(brdPath, 1)
+addRemoveText(schPath, 0)
+addRemoveText(brdPath, 0)
 
 checkImportExportFunctions(brdPath)
