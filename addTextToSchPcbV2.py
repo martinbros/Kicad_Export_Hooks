@@ -1,5 +1,7 @@
 import os
 
+gitCheck = True
+
 def findBrdCenter(brdList, brd_text):
 
 	xCords = []
@@ -115,7 +117,7 @@ def schAdd(schList, searchString):
 def addRemoveText(objPath, error):
 
 	foundErrorText = False
-	preCommit = True
+	global gitCheck
 	#index, errorList = read_tabbed_string(searchString)
 
 	with open(objPath, 'r') as file:
@@ -133,9 +135,10 @@ def addRemoveText(objPath, error):
 
 		elif error == 1 and not foundErrorText:
 
-			if preCommit:
+			if gitCheck:
 				print("Commiting before editing file")
 				os.system("git commit -a -m 'Automated'")
+				gitCheck = False
 
 			objList = schAdd(objList, searchString)
 			schString = write_nested_list(objList)
@@ -147,9 +150,10 @@ def addRemoveText(objPath, error):
 
 		elif error == 0 and foundErrorText:
 
-			if preCommit:
+			if gitCheck:
 				print("Commiting before editing file")
 				os.system("git commit -a -m 'Automated'")
+				gitCheck = False
 
 			objList = schRemove(objList, searchString)
 			schString = write_nested_list(objList)
@@ -201,7 +205,7 @@ schPaths = [
 "testCircuit\\testCircuit.kicad_sch",
 ]
 
-addRemoveText(schPath, 0)
-addRemoveText(brdPath, 0)
+addRemoveText(schPath, 1)
+addRemoveText(brdPath, 1)
 
 checkImportExportFunctions(brdPath)
