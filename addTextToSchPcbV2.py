@@ -198,7 +198,7 @@ def ruleCheck(filePath):
 	
 	if filePath.split(".")[-1] == "kicad_sch":
 		status = os.system("kicad-cli sch erc %s --exit-code-violations --severity-error" % filePath)
-		print("Status is this: %s" % status)
+
 		if status == 5:
 			print("################ ERC has errors. Please correct: %s" % filePath)
 			print("\n")
@@ -207,7 +207,7 @@ def ruleCheck(filePath):
 	
 	if filePath.split(".")[-1] == "kicad_pcb":
 		status = os.system("kicad-cli pcb drc %s --exit-code-violations --severity-error --schematic-parity" % filePath)
-		print("Status is this: %s" % status)
+
 		if status == 5:
 			print("################ DRC has errors. Please correct: %s" % filePath)
 			print("\n")
@@ -216,6 +216,4 @@ def ruleCheck(filePath):
 
 
 for path in sys.argv[1:]:
-	print(path)
-	
 	addRemoveText(path, ruleCheck(path))
