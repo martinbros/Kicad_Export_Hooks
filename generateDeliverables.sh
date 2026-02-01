@@ -172,36 +172,6 @@ findExtension(){
 	done
 }
 
-ruleCheck(){
-	local filePath=$1
-	IFS='.' read -a ext <<< "$filePath"
-	
-	
-	if [ "${ext[-1]}" = "kicad_sch" ]; then
-		kicad-cli sch erc $filePath --exit-code-violations --severity-error
-		status=$?
-		echo
-		if [ $status -eq 5 ]; then
-			echo "################ ERC has errors. Please correct: "$filePath
-			echo
-			return 1
-		fi
-		return 0
-	fi
-	
-	if [ "${ext[-1]}" = "kicad_pcb" ]; then
-		kicad-cli pcb drc $filePath --exit-code-violations --severity-error --schematic-parity
-		status=$?
-		echo
-		if [ $status -eq 5 ]; then
-			echo "################ DRC has errors. Please correct: "$filePath
-			echo
-			return 1
-		fi
-		return 0
-	fi
-}
-
 declare -a globBoardFilePaths=()
 globBoardFilePaths=$(findExtension "kicad_pcb")
 IFS=$'\n' globBoardFilePaths=($globBoardFilePaths)
@@ -216,5 +186,7 @@ if [ "${#globUpdatePath[@]}" = 0 ]; then
 		exit 0
 	fi
 fi
+
+python addTextToSchPcbV2.py "${globUpdatePath[@]}"
 
 exportEverything

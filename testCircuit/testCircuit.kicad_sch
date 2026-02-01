@@ -887,6 +887,18 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Failed ERC"
+		(exclude_from_sim no)
+		(at 20 20 0)
+		(effects
+			(font
+				(size 10 10)
+				(color 255 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "07e01862-40f1-496e-ad73-a46a0254e5c8")
+	)
 	(text "test text"
 		(exclude_from_sim no)
 		(at 171.45 71.12 0)
@@ -1710,76 +1722,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_US")
-		(at 85.09 142.24 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "98c4a82a-929d-4626-a3bb-4504a8e51e58")
-		(property "Reference" "R10"
-			(at 87.63 140.9699 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 87.63 143.5099 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0309_L9.0mm_D3.2mm_P2.54mm_Vertical"
-			(at 86.106 142.494 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 85.09 142.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor, US symbol"
-			(at 85.09 142.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "a79fe5fc-492c-4271-89de-308a1eb2ad95")
-		)
-		(pin "1"
-			(uuid "6eb9c334-4a69-4037-b2d6-e2306485b9c2")
-		)
-		(instances
-			(project "testCircuit"
-				(path "/e431b11e-57df-47ce-89ce-b7c7772a7c48"
-					(reference "R10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 95.25 74.93 0)
 		(unit 1)
@@ -2123,15 +2065,4 @@
 		)
 	)
 	(embedded_fonts no)
-	(text "Failed ERC"
-		(exclude_from_sim no)
-		(at 20.00 20.00 0)
-		(effects
-			(font
-				(size 10.0 10.0)
-				(color 255 0 0 1)
-			)
-			(justify left top)
-		)
-	)
 )
