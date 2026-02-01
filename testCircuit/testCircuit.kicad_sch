@@ -887,18 +887,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Failed ERC"
-		(exclude_from_sim no)
-		(at 20 20 0)
-		(effects
-			(font
-				(size 10 10)
-				(color 255 0 0 1)
-			)
-			(justify left top)
-		)
-		(uuid "07e01862-40f1-496e-ad73-a46a0254e5c8")
-	)
 	(text "test text"
 		(exclude_from_sim no)
 		(at 171.45 71.12 0)
